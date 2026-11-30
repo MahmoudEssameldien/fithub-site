@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIT HUB — The Work Hits Different</title>
+  <meta name="description" content="Fit Hub: AI meal scanner, InBody diet plans, smart workout tracker, offline exercise GIFs, and 24/7 MySQL cloud sync." />
+
+  <!-- Fit Hub Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23CBFF05'/%3E%3Cpath d='M33 45.5C33 40 37.2 35.8 42.8 32.6L64.5 20.5C67.4 18.9 70.5 21 70.5 24.3V28.8C70.5 33.7 67.3 38 62.1 41L40.8 53C36.6 55.4 33 52.4 33 47.5V45.5Z' fill='%23090A0A'/%3E%3Cpath d='M29.5 66.5C29.5 61 33.7 56.8 39.3 53.6L61 41.5C63.9 39.9 67 42 67 45.3V49.8C67 54.7 63.8 59 58.6 62L39.2 73C36.8 74.4 35.8 76.4 35.8 78.5C31.8 76.6 29.5 72.3 29.5 66.5Z' fill='%23090A0A'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Anton (Display), Inter (English Body), Cairo (Arabic RTL) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#090A0A',
+            surface: '#121413',
+            elevated: '#181B19',
+            edge: '#242826',
+            lime: '#CBFF05',
+            limeBright: '#D7FF33',
+            muted: '#9CA3AF',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            arabic: ['Cairo', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Reset & Theme Variables */
+    html, body {
+      background-color: #090A0A;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* Arabic RTL Typography Override */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html[dir="rtl"] .font-display {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 900;
+      letter-spacing: 0 !important;
+      line-height: 1.08 !important;
+    }
+
+    /* Custom Slim Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #090A0A; }
+    ::-webkit-scrollbar-thumb { background: #242826; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #CBFF05; }
+
+    /* Hero Slide Crossfade */
+    .hero-bg-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(1.035);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .hero-bg-slide.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Directional Hero Scrim (adapts cleanly for LTR & RTL) */
+    .hero-scrim {
+      background: linear-gradient(90deg, #090A0A 0%, rgba(9, 10, 10, 0.86) 40%, rgba(9, 10, 10, 0.42) 72%, rgba(9, 10, 10, 0.28) 100%);
+    }
+    html[dir="rtl"] .hero-scrim {
+      background: linear-gradient(270deg, #090A0A 0%, rgba(9, 10, 10, 0.86) 40%, rgba(9, 10, 10, 0.42) 72%, rgba(9, 10, 10, 0.28) 100%);
+    }
+
+    /* Vertical Accent Text on Right Side of Hero */
+    .vertical-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+
+    /* Continuous Smooth Marquee */
+    @keyframes marqueeLTR {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    @keyframes marqueeRTL {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeLTR 24s linear infinite;
+    }
+    html[dir="rtl"] .marquee-track {
+      animation: marqueeRTL 24s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Neon Lime Primary Button Hover */
+    .btn-lime {
+      background-color: #CBFF05;
+      color: #090A0A;
+      transition: background-color 0.2s ease, transform 0.18s ease, box-shadow 0.22s ease;
+    }
+    .btn-lime:hover {
+      background-color: #D7FF33;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 30px rgba(203, 255, 5, 0.28);
+    }
+
+    /* Smooth Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Modal Entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-card {
+      animation: modalIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-lime selection:text-obsidian">
+
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="w-full bg-lime text-obsidian py-2 px-4 text-center text-[10px] sm:text-xs font-extrabold uppercase tracking-[0.16em]">
+    <span data-i18n="announcement">UNLOCK YOUR STRONGEST SELF — DOWNLOAD FIT HUB &amp; START TRAINING TODAY</span>
+  </div>
+
+  <!-- ==================== 2. STICKY NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 w-full bg-obsidian/90 backdrop-blur-xl border-b border-edge">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[70px] flex items-center justify-between gap-4">
+      <!-- Left: Fit Hub SVG Mark + Wordmark -->
+      <a href="#hero" class="flex items-center gap-2.5 group shrink-0">
+        <svg class="w-8 h-8 transition-transform duration-200 group-hover:scale-105" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Fit Hub Logo">
+          <path d="M22 44.5C22 36.8 27.6 31.2 35.2 26.8L68.2 8.2C72.2 5.9 76.8 8.8 76.8 13.4V20.5C76.8 27.4 72.4 33.4 65.2 37.5L32.8 55.8C27 59 22 54.8 22 48.2V44.5Z" fill="#CBFF05" />
+          <path d="M18 74.5C18 66.8 23.6 61.2 31.2 56.8L64.2 38.2C68.2 35.9 72.8 38.8 72.8 43.4V50.5C72.8 57.4 68.4 63.4 61.2 67.5L31.2 84.5C27.8 86.4 26.2 89.2 26.2 92C20.8 89.3 18 83 18 74.5Z" fill="#CBFF05" />
+        </svg>
+        <span class="font-display text-2xl tracking-wider uppercase text-white leading-none">
+          FIT <span class="text-lime">HUB</span>
+        </span>
+      </a>
+
+      <!-- Center: Desktop Nav Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+        <a href="#about" class="hover:text-white transition-colors" data-i18n="navAbout">ABOUT</a>
+        <a href="#programs" class="hover:text-white transition-colors" data-i18n="navPrograms">PROGRAMS</a>
+        <a href="#schedule" class="hover:text-white transition-colors" data-i18n="navSchedule">SCHEDULE</a>
+        <a href="#plans" class="hover:text-white transition-colors" data-i18n="navPlans">PLANS</a>
+      </nav>
+
+      <!-- Right: Language Toggle + Member Login + Download APK -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button id="langToggleBtn" type="button" class="px-3 py-2 rounded-lg border border-edge bg-surface hover:border-lime/70 text-xs font-bold text-zinc-200 hover:text-lime transition-colors">
+          العربية
+        </button>
+
+        <button type="button" onclick="openPortalModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-edge bg-surface hover:border-lime text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors">
+          <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
+          <span data-i18n="navLogin">MEMBER LOGIN</span>
+        </button>
+
+        <button type="button" onclick="openApkModal()" class="btn-lime inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-[0.12em]">
+          <span data-i18n="navDownload">DOWNLOAD APK</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg border border-edge bg-surface text-zinc-200 hover:text-lime transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-edge bg-surface px-4 py-4">
+      <div class="grid grid-cols-2 gap-2 text-xs font-bold uppercase tracking-wider text-zinc-200">
+        <a href="#about" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navAbout">ABOUT</a>
+        <a href="#programs" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navPrograms">PROGRAMS</a>
+        <a href="#schedule" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navSchedule">SCHEDULE</a>
+        <a href="#plans" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navPlans">PLANS</a>
+        <button type="button" onclick="closeMobileMenu(); openPortalModal();" class="col-span-2 p-3 rounded-lg bg-elevated border border-edge text-lime font-extrabold text-center" data-i18n="navLogin">MEMBER LOGIN</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 3. FULL-BLEED HERO SECTION (3 INTERACTIVE SLIDES) ==================== -->
+  <section id="hero" class="relative min-h-[88vh] flex flex-col justify-between overflow-hidden bg-obsidian">
+    <!-- 3 Real Interactive Full-Bleed Background Slides -->
+    <div class="absolute inset-0 z-0 bg-obsidian">
+      <!-- Slide 1: Male athlete lifting barbell/weights -->
+      <div id="heroSlide0" class="hero-bg-slide active" style="background: radial-gradient(circle at 70% 35%, #1d2412 0%, #090A0A 72%);">
+        <img
+          src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.style.display='none';"
+          alt="Male athlete strength training in dark gym"
+          class="w-full h-full object-cover object-center opacity-70"
+        />
+      </div>
+
+      <!-- Slide 2: Female athlete training intensely in gym -->
+      <div id="heroSlide1" class="hero-bg-slide" style="background: radial-gradient(circle at 70% 35%, #1d2412 0%, #090A0A 72%);">
+        <img
+          src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.style.display='none';"
+          alt="Female athlete training intensely in gym"
+          class="w-full h-full object-cover object-center opacity-70"
+        />
+      </div>
+
+      <!-- Slide 3: Male athlete dumbbell/biceps training in gym -->
+      <div id="heroSlide2" class="hero-bg-slide" style="background: radial-gradient(circle at 70% 35%, #1d2412 0%, #090A0A 72%);">
+        <img
+          src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=85"
+          onerror="this.style.display='none';"
+          alt="Male athlete dumbbell and biceps training"
+          class="w-full h-full object-cover object-center opacity-70"
+        />
+      </div>
+
+      <!-- High-Contrast Dark Gradient Scrims -->
+      <div class="absolute inset-0 hero-scrim"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/45"></div>
+    </div>
+
+    <!-- Main Hero Copy Container -->
+    <div class="relative z-10 flex-1 flex items-center">
+      <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 flex items-center justify-between gap-8">
+        <!-- Left-Aligned Hero Content -->
+        <div class="max-w-2xl">
+          <!-- Eyebrow -->
+          <div class="flex items-center gap-3 mb-5">
+            <span class="w-8 h-[2px] bg-lime"></span>
+            <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.22em] text-lime" data-i18n="heroEyebrow">
+              YOUR STRONGER SELF STARTS HERE
+            </span>
+          </div>
+
+          <!-- Massive Stacked Display Headline -->
+          <h1 class="font-display text-6xl sm:text-8xl lg:text-[106px] uppercase leading-[0.94] tracking-wide text-white mb-6">
+            <span class="block" data-i18n="heroLine1">THE WORK</span>
+            <span class="block">
+              <span data-i18n="heroLine2a">HITS </span><span class="text-lime" data-i18n="heroLine2b">DIFFERENT.</span>
+            </span>
+          </h1>
+
+          <!-- Concise Subtitle -->
+          <p class="text-zinc-300 text-sm sm:text-base lg:text-lg max-w-lg leading-relaxed mb-9" data-i18n="heroSubtitle">
+            No shortcuts. Track every rep and PR, scan meals with AI for live macros, build InBody diet plans, and keep everything synced 24/7 in MySQL cloud storage.
+          </p>
+
+          <!-- Two Clean Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <button type="button" onclick="openApkModal()" class="btn-lime px-7 py-4 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] inline-flex items-center gap-2.5">
+              <span data-i18n="heroBtnDownload">DOWNLOAD APK</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <a href="#programs" class="px-7 py-4 rounded-lg border border-white/25 bg-obsidian/55 hover:border-lime hover:text-lime text-white text-xs sm:text-sm font-bold uppercase tracking-[0.14em] inline-flex items-center gap-2.5 backdrop-blur-sm transition-colors">
+              <span data-i18n="heroBtnExplore">EXPLORE PROGRAMS</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Subtle Right-Side Vertical Text -->
+        <div class="hidden md:flex items-center justify-center shrink-0 select-none">
+          <span class="vertical-text text-[11px] font-extrabold uppercase tracking-[0.34em] text-zinc-400/80">
+            <span data-i18n="heroVertical">BUILT TO GET STRONGER</span> <span class="text-lime">• FH</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Hero Control Bar (01 / 03 Switcher + Arrows + Scroll Hint) -->
+    <div class="relative z-10 border-t border-white/10 bg-obsidian/70 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <!-- Left: Lime Dot + Motto -->
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-lime shadow-[0_0_10px_#CBFF05]"></span>
+          <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.2em] text-zinc-300" data-i18n="heroMotto">
+            SHOW UP. PUT IN THE WORK. REPEAT.
+          </span>
+        </div>
+
+        <!-- Center: Slide Counter + 3 Dash Indicators + Square Arrow Buttons -->
+        <div class="flex items-center gap-4">
+          <span id="heroSlideCounter" class="text-xs font-extrabold tracking-[0.2em] text-white tabular-nums">
+            <span class="text-lime">01</span> / 03
+          </span>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="setHeroSlide(0)" aria-label="Slide 1" data-hero-dash="0" class="w-8 h-[3px] bg-lime rounded-full transition-all"></button>
+            <button type="button" onclick="setHeroSlide(1)" aria-label="Slide 2" data-hero-dash="1" class="w-5 h-[3px] bg-zinc-600 hover:bg-zinc-400 rounded-full transition-all"></button>
+            <button type="button" onclick="setHeroSlide(2)" aria-label="Slide 3" data-hero-dash="2" class="w-5 h-[3px] bg-zinc-600 hover:bg-zinc-400 rounded-full transition-all"></button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="stepHeroSlide(-1)" aria-label="Previous slide" class="w-8 h-8 rounded-md border border-edge bg-surface hover:border-lime hover:text-lime text-zinc-300 flex items-center justify-center text-xs font-bold transition-colors">
+              ←
+            </button>
+            <button type="button" onclick="stepHeroSlide(1)" aria-label="Next slide" class="w-8 h-8 rounded-md border border-edge bg-surface hover:border-lime hover:text-lime text-zinc-300 flex items-center justify-center text-xs font-bold transition-colors">
+              →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Scroll to Explore -->
+        <a href="#programs" class="hidden sm:inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-muted hover:text-lime transition-colors">
+          <span data-i18n="heroScroll">SCROLL TO EXPLORE</span>
+          <span class="w-[2px] h-3.5 bg-lime"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. INFINITE NEON LIME MARQUEE RIBBON ==================== -->
+  <div class="w-full bg-lime text-obsidian py-3.5 overflow-hidden select-none border-y border-obsidian/15">
+    <div class="marquee-track font-display text-xl sm:text-2xl uppercase tracking-[0.12em]">
+      <div class="flex items-center gap-8 px-4">
+        <span data-i18n="mq1">STRENGTH</span><span>✦</span>
+        <span data-i18n="mq2">DISCIPLINE</span><span>✦</span>
+        <span data-i18n="mq3">ENDURANCE</span><span>✦</span>
+        <span data-i18n="mq4">NO EXCUSES</span><span>✦</span>
+        <span data-i18n="mq5">EVERY REP COUNTS</span><span>✦</span>
+        <span data-i18n="mq6">SMART NUTRITION</span><span>✦</span>
+      </div>
+      <div class="flex items-center gap-8 px-4" aria-hidden="true">
+        <span data-i18n="mq1">STRENGTH</span><span>✦</span>
+        <span data-i18n="mq2">DISCIPLINE</span><span>✦</span>
+        <span data-i18n="mq3">ENDURANCE</span><span>✦</span>
+        <span data-i18n="mq4">NO EXCUSES</span><span>✦</span>
+        <span data-i18n="mq5">EVERY REP COUNTS</span><span>✦</span>
+        <span data-i18n="mq6">SMART NUTRITION</span><span>✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 5. SECTION 01 — TRAIN YOUR WAY. ==================== -->
+  <section id="programs" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-lime mb-2.5" data-i18n="s1Eyebrow">01 / FIND YOUR EDGE</p>
+        <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white">
+          <span data-i18n="s1Title1">TRAIN YOUR</span> <span class="text-lime" data-i18n="s1Title2">WAY.</span>
+        </h2>
+      </div>
+      <p class="text-muted text-sm sm:text-base max-w-sm leading-relaxed" data-i18n="s1Desc">
+        Whatever your starting point, Fit Hub adapts to your body, equipment, and goals to keep your momentum moving forward.
+      </p>
+    </div>
+
+    <!-- 3 Tall Portrait Photo Cards (aspect 3/4) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Card 1: Strength Training -->
+      <article onclick="openProgramModal(0)" class="reveal cursor-pointer group relative aspect-[3/4] rounded-xl overflow-hidden border border-edge hover:border-lime transition-all duration-300 bg-surface" style="background: linear-gradient(160deg, #1b2214 0%, #090A0A 100%);">
+        <img
+          src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85"
+          onerror="this.style.display='none';"
+          alt="Strength Training"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lime mb-1.5" data-i18n="p1Tag">01 / BUILD POWER</p>
+          <h3 class="font-display text-3xl sm:text-4xl uppercase text-white leading-none mb-2.5" data-i18n="p1Title">STRENGTH TRAINING</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5" data-i18n="p1Desc">
+            Smart progressive overload, PR tracking, and custom splits.
+          </p>
+          <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.16em] text-white group-hover:text-lime transition-colors">
+            <span data-i18n="exploreProgram">EXPLORE PROGRAM</span>
+            <span>↗</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: HIIT & Conditioning -->
+      <article onclick="openProgramModal(1)" class="reveal cursor-pointer group relative aspect-[3/4] rounded-xl overflow-hidden border border-edge hover:border-lime transition-all duration-300 bg-surface" style="background: linear-gradient(160deg, #1b2214 0%, #090A0A 100%);">
+        <img
+          src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=85"
+          onerror="this.style.display='none';"
+          alt="HIIT and Conditioning"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lime mb-1.5" data-i18n="p2Tag">02 / PUSH FURTHER</p>
+          <h3 class="font-display text-3xl sm:text-4xl uppercase text-white leading-none mb-2.5" data-i18n="p2Title">HIIT &amp; CONDITIONING</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5" data-i18n="p2Desc">
+            High-energy fat-loss sessions for gym and home with rest timers.
+          </p>
+          <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.16em] text-white group-hover:text-lime transition-colors">
+            <span data-i18n="exploreProgram">EXPLORE PROGRAM</span>
+            <span>↗</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: InBody & Nutrition -->
+      <article onclick="openProgramModal(2)" class="reveal cursor-pointer group relative aspect-[3/4] rounded-xl overflow-hidden border border-edge hover:border-lime transition-all duration-300 bg-surface" style="background: linear-gradient(160deg, #1b2214 0%, #090A0A 100%);">
+        <img
+          src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=85"
+          onerror="this.style.display='none';"
+          alt="InBody and Nutrition"
+          class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/55 to-transparent"></div>
+        <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-lime mb-1.5" data-i18n="p3Tag">03 / SMART FUEL</p>
+          <h3 class="font-display text-3xl sm:text-4xl uppercase text-white leading-none mb-2.5" data-i18n="p3Title">INBODY &amp; NUTRITION</h3>
+          <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-5" data-i18n="p3Desc">
+            Snap your meal for live macros and generate custom InBody diets.
+          </p>
+          <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] font-extrabold uppercase tracking-[0.16em] text-white group-hover:text-lime transition-colors">
+            <span data-i18n="exploreProgram">EXPLORE PROGRAM</span>
+            <span>↗</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECTION 02 — MORE THAN JUST AN APP. ==================== -->
+  <section id="about" class="py-20 sm:py-28 bg-surface/50 border-y border-edge">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left: Portrait Photo + Tilted Neon Lime Square Badge -->
+        <div class="lg:col-span-5 relative">
+          <div class="rounded-xl overflow-hidden border border-edge aspect-[4/5] bg-elevated" style="background: linear-gradient(155deg, #1a2114 0%, #090A0A 100%);">
+            <img
+              src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?auto=format&fit=crop&w=900&q=85"
+              onerror="this.style.display='none';"
+              alt="Female athlete training"
+              class="w-full h-full object-cover object-center"
+            />
+          </div>
+
+          <!-- Overlapping Tilted Bright #CBFF05 Square Badge -->
+          <div class="absolute -bottom-5 end-4 sm:-end-5 rotate-[-6deg] bg-lime text-obsidian p-5 rounded-lg shadow-2xl border-2 border-obsidian w-44 sm:w-48">
+            <p class="font-display text-3xl uppercase leading-[0.95] tracking-wide" data-i18n="badgeTitle">ZERO<br />LIMITS</p>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.16em] mt-2 text-obsidian/85" data-i18n="badgeSub">ALL IN. EVERY DAY.</p>
+          </div>
+        </div>
+
+        <!-- Right: Copy, 2x2 Feature Bullets, Download CTA -->
+        <div class="lg:col-span-7">
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-lime mb-2.5" data-i18n="s2Eyebrow">02 / THE FIT HUB MINDSET</p>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white mb-6">
+            <span data-i18n="s2Title1">MORE THAN</span><br />
+            <span data-i18n="s2Title2">JUST AN</span> <span class="text-lime" data-i18n="s2Title3">APP.</span>
+          </h2>
+
+          <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-4" data-i18n="s2P1">
+            We're here for the early risers, the last-rep fighters, and everyone committed to leveling up. Fit Hub unifies guided workouts, offline exercise GIFs, AI meal calorie scanning, and custom InBody diets under one clean platform.
+          </p>
+          <p class="text-muted text-sm leading-relaxed mb-8" data-i18n="s2P2">
+            Every body metric, preference, PR, and meal log is backed up automatically to your MySQL cloud account — so even if you reinstall or switch phones, you pick up right where you left off.
+          </p>
+
+          <!-- 2x2 Lime-Bullet Feature List -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-6 mb-8 border-y border-edge">
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+              <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white" data-i18n="f1">AI MEAL SCANNER</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+              <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white" data-i18n="f2">OFFLINE EXERCISE GIFS</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+              <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white" data-i18n="f3">INBODY DIET PLANS</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-2 h-2 rounded-full bg-lime shrink-0"></span>
+              <span class="text-xs sm:text-[13px] font-extrabold uppercase tracking-[0.12em] text-white" data-i18n="f4">FULL CLOUD SYNC</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="openApkModal()" class="btn-lime px-7 py-4 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] inline-flex items-center gap-2.5">
+            <span data-i18n="s2Cta">DOWNLOAD FIT HUB</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Column Bold Stats Bar -->
+      <div class="reveal mt-20 pt-10 border-t border-edge grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div class="md:border-e border-edge px-3 py-2">
+          <p class="font-display text-4xl sm:text-5xl text-white">24<span class="text-lime">/7</span></p>
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mt-2" data-i18n="stat1">CLOUD SYNC EVERY DAY</p>
+        </div>
+        <div class="md:border-e border-edge px-3 py-2">
+          <p class="font-display text-4xl sm:text-5xl text-white">100<span class="text-lime">+</span></p>
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mt-2" data-i18n="stat2">EXERCISES &amp; OFFLINE GIFS</p>
+        </div>
+        <div class="md:border-e border-edge px-3 py-2">
+          <p class="font-display text-4xl sm:text-5xl text-white">01</p>
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mt-2" data-i18n="stat3">UNIFIED FITNESS HUB</p>
+        </div>
+        <div class="px-3 py-2">
+          <p class="font-display text-4xl sm:text-5xl text-white">100<span class="text-lime">%</span></p>
+          <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-muted mt-2" data-i18n="stat4">COMMITMENT TO PROGRESS</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SECTION 03 — FIND YOUR NEXT WORKOUT. ==================== -->
+  <section id="schedule" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-lime mb-2.5" data-i18n="s3Eyebrow">03 / SHOW UP. PUT IN WORK.</p>
+        <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white">
+          <span data-i18n="s3Title1">FIND YOUR</span> <span class="text-lime" data-i18n="s3Title2">NEXT WORKOUT.</span>
+        </h2>
+      </div>
+      <p class="text-muted text-sm sm:text-base max-w-sm leading-relaxed" data-i18n="s3Desc">
+        Discover structured sessions tailored to your weekly split. Select any day below to preview your lineup.
+      </p>
+    </div>
+
+    <!-- Interactive Day Pills: MON - SAT -->
+    <div id="dayPills" class="reveal flex flex-wrap items-center gap-2 mb-8"></div>
+
+    <!-- 4 Dynamic Horizontal Session Rows -->
+    <div id="scheduleRows" class="reveal border-t border-edge divide-y divide-edge"></div>
+  </section>
+
+  <!-- ==================== 8. SECTION 04 — YOUR GOALS. YOUR PLAN. ==================== -->
+  <section id="plans" class="py-20 sm:py-28 bg-surface/40 border-y border-edge">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-lime mb-2.5" data-i18n="s4Eyebrow">04 / INVEST IN YOURSELF</p>
+          <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white">
+            <span data-i18n="s4Title1">YOUR GOALS.</span> <span class="text-lime" data-i18n="s4Title2">YOUR PLAN.</span>
+          </h2>
+        </div>
+        <p class="text-muted text-sm sm:text-base max-w-sm leading-relaxed" data-i18n="s4Desc">
+          Start free today and unlock smart tracking, macro vision, and InBody coaching as you grow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        <!-- Plan 1: STARTER -->
+        <div class="reveal rounded-xl bg-surface border border-edge p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted mb-2" data-i18n="plan1Eyebrow">THE ESSENTIALS</p>
+            <h3 class="font-display text-3xl uppercase text-white tracking-wide" data-i18n="plan1Name">STARTER</h3>
+            <p class="text-xs text-muted mt-1 mb-6" data-i18n="plan1Sub">Everything you need to start logging.</p>
+
+            <div class="flex items-baseline gap-2 pb-6 mb-6 border-b border-edge">
+              <span class="font-display text-5xl text-white" data-i18n="plan1Price">FREE</span>
+              <span class="text-xs text-muted" data-i18n="plan1Unit">/ forever</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan1F1">Workout logger &amp; smart rest timer</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan1F2">Full exercise library &amp; offline GIFs</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan1F3">Daily calorie &amp; macro tracker</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan1F4">Light &amp; Dark mode (EN / AR)</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openApkModal()" class="w-full py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime hover:text-lime text-xs font-extrabold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2">
+            <span data-i18n="plan1Btn">CHOOSE STARTER</span> <span>↗</span>
+          </button>
+        </div>
+
+        <!-- Plan 2: PRO ATHLETE (Most Popular) -->
+        <div class="reveal rounded-xl bg-surface border-2 border-lime p-7 sm:p-8 flex flex-col justify-between shadow-[0_0_45px_rgba(203,255,5,0.1)]">
+          <div>
+            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.2em] text-lime mb-2">
+              <span>★</span> <span data-i18n="plan2Eyebrow">MOST POPULAR</span>
+            </div>
+            <h3 class="font-display text-3xl uppercase text-lime tracking-wide" data-i18n="plan2Name">PRO ATHLETE</h3>
+            <p class="text-xs text-zinc-300 mt-1 mb-6" data-i18n="plan2Sub">Full AI nutrition, InBody &amp; cloud sync.</p>
+
+            <div class="flex items-baseline gap-2 pb-6 mb-6 border-b border-edge">
+              <span class="font-display text-5xl text-white">$0</span>
+              <span class="text-xs font-bold text-lime uppercase tracking-wider" data-i18n="plan2Unit">/ v1.0 launch access</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-200 mb-8">
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan2F1">Everything in Starter</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan2F2">AI Meal Photo Analyzer + oil sliders</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan2F3">InBody Report &amp; Diet Generator</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan2F4">PR Progression &amp; Consistency Grid</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan2F5">Full MySQL Cloud Sync</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openApkModal()" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2">
+            <span data-i18n="plan2Btn">CHOOSE PRO ATHLETE</span> <span>↗</span>
+          </button>
+        </div>
+
+        <!-- Plan 3: ELITE COACHING -->
+        <div class="reveal rounded-xl bg-surface border border-edge p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted mb-2" data-i18n="plan3Eyebrow">ALL-IN COACHING</p>
+            <h3 class="font-display text-3xl uppercase text-white tracking-wide" data-i18n="plan3Name">ELITE COACHING</h3>
+            <p class="text-xs text-muted mt-1 mb-6" data-i18n="plan3Sub">Custom programming &amp; multi-device portal.</p>
+
+            <div class="flex items-baseline gap-2 pb-6 mb-6 border-b border-edge">
+              <span class="font-display text-4xl text-zinc-200" data-i18n="plan3Price">COMING SOON</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-zinc-300 mb-8">
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan3F1">Everything in Pro Athlete</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan3F2">Custom Split Builder &amp; balance AI</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan3F3">Priority feature &amp; model access</span></li>
+              <li class="flex items-center gap-3"><span class="text-lime font-bold">✓</span><span data-i18n="plan3F4">Multi-device Web &amp; Mobile portal</span></li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openPortalModal()" class="w-full py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime hover:text-lime text-xs font-extrabold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2">
+            <span data-i18n="plan3Btn">OPEN MEMBER PORTAL</span> <span>↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. SECTION 05 — THE WORK SPEAKS. ==================== -->
+  <section id="reviews" class="py-20 sm:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-lime mb-2.5" data-i18n="s5Eyebrow">05 / THE COMMUNITY</p>
+        <h2 class="font-display text-5xl sm:text-6xl lg:text-7xl uppercase leading-[0.95] text-white">
+          <span data-i18n="s5Title1">THE WORK</span> <span class="text-lime" data-i18n="s5Title2">SPEAKS.</span>
+        </h2>
+      </div>
+      <p class="text-muted text-sm sm:text-base max-w-sm leading-relaxed" data-i18n="s5Desc">
+        Authentic stories, PR milestones, and real transformations from Fit Hub athletes.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Testimonial 1 -->
+      <div class="reveal rounded-xl bg-surface border border-edge p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-lime text-sm tracking-[0.18em] mb-5">★★★★★</div>
+          <p class="text-zinc-200 text-sm leading-relaxed mb-7" data-i18n="rev1">
+            "The AI meal scanner with hidden oil sliders completely dialed in my cut. I snap my plate, adjust grams in seconds, and hit my protein target every day."
+          </p>
+        </div>
+        <div class="pt-4 border-t border-edge">
+          <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-white" data-i18n="rev1Name">KARIM HASSAN</p>
+          <p class="text-[11px] text-muted mt-1" data-i18n="rev1Role">Upper / Lower Split • -9 kg Cut</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 2 -->
+      <div class="reveal rounded-xl bg-surface border border-edge p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-lime text-sm tracking-[0.18em] mb-5">★★★★★</div>
+          <p class="text-zinc-200 text-sm leading-relaxed mb-7" data-i18n="rev2">
+            "Uploading my InBody sheet and instantly getting a realistic diet plan changed everything. When I switched phones, my entire profile and PR history synced right back."
+          </p>
+        </div>
+        <div class="pt-4 border-t border-edge">
+          <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-white" data-i18n="rev2Name">SARA MAHMOUD</p>
+          <p class="text-[11px] text-muted mt-1" data-i18n="rev2Role">Pro Athlete • Body Recomp</p>
+        </div>
+      </div>
+
+      <!-- Testimonial 3 -->
+      <div class="reveal rounded-xl bg-surface border border-edge p-7 flex flex-col justify-between">
+        <div>
+          <div class="text-lime text-sm tracking-[0.18em] mb-5">★★★★★</div>
+          <p class="text-zinc-200 text-sm leading-relaxed mb-7" data-i18n="rev3">
+            "Offline exercise GIFs, live set tracking, and the 8-week consistency heatmap keep me locked in. Zero distractions — just pure focus on beating last week's numbers."
+          </p>
+        </div>
+        <div class="pt-4 border-t border-edge">
+          <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-white" data-i18n="rev3Name">YOUSSEF ADEL</p>
+          <p class="text-[11px] text-muted mt-1" data-i18n="rev3Role">PPL Strength • +25 kg Bench PR</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 10. FINAL FULL-WIDTH BANNER ==================== -->
+  <section class="relative py-24 sm:py-32 overflow-hidden border-t border-edge bg-obsidian">
+    <div class="absolute inset-0 z-0" style="background: radial-gradient(circle at center, #1b2212 0%, #090A0A 75%);">
+      <img
+        src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=1800&q=85"
+        onerror="this.style.display='none';"
+        alt="Dark gym barbells backdrop"
+        class="w-full h-full object-cover object-center opacity-35"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian"></div>
+    </div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
+      <p class="text-[11px] font-extrabold uppercase tracking-[0.24em] text-lime mb-3" data-i18n="ctaEyebrow">
+        YOUR NEXT CHAPTER STARTS HERE
+      </p>
+      <h2 class="font-display text-5xl sm:text-7xl lg:text-8xl uppercase leading-[0.94] tracking-wide text-white mb-9">
+        <span class="block" data-i18n="ctaLine1">DON'T JUST WISH.</span>
+        <span class="block text-lime" data-i18n="ctaLine2">GET TO WORK.</span>
+      </h2>
+
+      <button type="button" onclick="openApkModal()" class="btn-lime px-8 py-4 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] inline-flex items-center gap-2.5">
+        <span data-i18n="ctaBtn">DOWNLOAD FIT HUB APK</span>
+        <span aria-hidden="true">↗</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 11. MINIMAL DARK FOOTER ==================== -->
+  <footer class="bg-obsidian border-t border-edge pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-edge">
+        <!-- Brand Column -->
+        <div>
+          <a href="#hero" class="inline-flex items-center gap-2.5 mb-4">
+            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M22 44.5C22 36.8 27.6 31.2 35.2 26.8L68.2 8.2C72.2 5.9 76.8 8.8 76.8 13.4V20.5C76.8 27.4 72.4 33.4 65.2 37.5L32.8 55.8C27 59 22 54.8 22 48.2V44.5Z" fill="#CBFF05" />
+              <path d="M18 74.5C18 66.8 23.6 61.2 31.2 56.8L64.2 38.2C68.2 35.9 72.8 38.8 72.8 43.4V50.5C72.8 57.4 68.4 63.4 61.2 67.5L31.2 84.5C27.8 86.4 26.2 89.2 26.2 92C20.8 89.3 18 83 18 74.5Z" fill="#CBFF05" />
+            </svg>
+            <span class="font-display text-xl tracking-wider uppercase text-white">FIT <span class="text-lime">HUB</span></span>
+          </a>
+          <p class="text-xs text-muted leading-relaxed max-w-xs" data-i18n="footerTagline">
+            Train harder. Fuel smarter. Show up for the person you're becoming — synced 24/7 across Android and Web.
+          </p>
+        </div>
+
+        <!-- Explore Column -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mb-4" data-i18n="footExplore">EXPLORE</h4>
+          <ul class="space-y-2.5 text-xs text-muted">
+            <li><a href="#about" class="hover:text-lime transition-colors" data-i18n="navAbout">About</a></li>
+            <li><a href="#programs" class="hover:text-lime transition-colors" data-i18n="navPrograms">Programs</a></li>
+            <li><a href="#schedule" class="hover:text-lime transition-colors" data-i18n="navSchedule">Schedule</a></li>
+            <li><a href="#plans" class="hover:text-lime transition-colors" data-i18n="navPlans">Plans</a></li>
+          </ul>
+        </div>
+
+        <!-- Get Started Column -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mb-4" data-i18n="footStart">GET STARTED</h4>
+          <ul class="space-y-2.5 text-xs text-muted">
+            <li><button type="button" onclick="openApkModal()" class="hover:text-lime transition-colors" data-i18n="navDownload">Download APK</button></li>
+            <li><button type="button" onclick="openPortalModal()" class="hover:text-lime transition-colors" data-i18n="navLogin">Member Login</button></li>
+            <li><a href="#reviews" class="hover:text-lime transition-colors" data-i18n="s5Eyebrow">Community</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Column -->
+        <div>
+          <h4 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mb-4" data-i18n="footContact">CONTACT</h4>
+          <p class="text-xs text-muted leading-relaxed mb-3" data-i18n="footContactDesc">
+            Ready to start or need help connecting your account? Reach out anytime.
+          </p>
+          <p class="text-xs font-bold text-lime">support@fithub.app</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-zinc-500 uppercase tracking-[0.16em]">
+        <p>© 2026 FIT HUB. ALL RIGHTS RESERVED.</p>
+        <p data-i18n="footBuilt">BUILT FOR MORE. EVERY SINGLE DAY.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: APK DOWNLOAD MODAL ==================== -->
+  <div id="apkModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-card w-full max-w-md rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="px-2 py-0.5 rounded bg-lime text-obsidian text-[10px] font-black uppercase">v1.0.0</span>
+          <h3 class="font-display text-xl uppercase tracking-wide text-white" data-i18n="apkTitle">DOWNLOAD FIT HUB APK</h3>
+        </div>
+        <button type="button" onclick="closeApkModal()" aria-label="Close" class="w-8 h-8 rounded-lg border border-edge bg-surface hover:border-lime text-muted hover:text-white flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <div class="p-4 rounded-lg bg-obsidian border border-edge flex items-center justify-between gap-3">
+          <div>
+            <p class="text-sm font-bold text-white">FitHub.apk</p>
+            <p class="text-xs text-muted mt-0.5">Android 8.0+ • ARM64 • MySQL Cloud Sync</p>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-lime/15 text-lime text-xs font-extrabold shrink-0">v1.0.0</span>
+        </div>
+
+        <div class="space-y-3">
+          <p class="text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted" data-i18n="apkGuideTitle">QUICK ANDROID INSTALL GUIDE</p>
+          <div class="flex items-start gap-3 text-xs text-zinc-300">
+            <span class="w-6 h-6 rounded-md bg-lime text-obsidian font-extrabold flex items-center justify-center shrink-0">1</span>
+            <p class="pt-0.5" data-i18n="apkStep1">Tap Download below to save the signed Fit Hub APK file directly on your Android phone.</p>
+          </div>
+          <div class="flex items-start gap-3 text-xs text-zinc-300">
+            <span class="w-6 h-6 rounded-md bg-lime text-obsidian font-extrabold flex items-center justify-center shrink-0">2</span>
+            <p class="pt-0.5" data-i18n="apkStep2">Open the downloaded file and allow "Install unknown apps" for your browser if prompted.</p>
+          </div>
+          <div class="flex items-start gap-3 text-xs text-zinc-300">
+            <span class="w-6 h-6 rounded-md bg-lime text-obsidian font-extrabold flex items-center justify-center shrink-0">3</span>
+            <p class="pt-0.5" data-i18n="apkStep3">Sign in with your account — your workouts, PRs, InBody report, and theme sync automatically.</p>
+          </div>
+        </div>
+
+        <div id="apkNotice" class="hidden rounded-lg border border-lime/40 bg-lime/10 px-4 py-3 text-xs text-lime text-center font-medium"></div>
+
+        <button type="button" onclick="triggerApkDownload()" class="btn-lime w-full py-4 rounded-lg text-xs sm:text-sm font-extrabold uppercase tracking-[0.14em] inline-flex items-center justify-center gap-2">
+          <span data-i18n="apkBtn">DOWNLOAD DIRECT APK</span> <span>↓</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: MEMBER LOGIN & CLOUD PORTAL ==================== -->
+  <div id="portalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-card w-full max-w-lg rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-2 h-2 rounded-full bg-lime"></span>
+          <h3 class="font-display text-xl uppercase tracking-wide text-white" data-i18n="portalTitle">MEMBER CLOUD PORTAL</h3>
+        </div>
+        <button type="button" onclick="closePortalModal()" aria-label="Close" class="w-8 h-8 rounded-lg border border-edge bg-surface hover:border-lime text-muted hover:text-white flex items-center justify-center transition-colors">✕</button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5">
+        <!-- Login Form View -->
+        <div id="portalLoginView" class="space-y-4">
+          <p class="text-xs text-muted leading-relaxed" data-i18n="portalDesc">
+            Sign in with your Fit Hub credentials to fetch your live profile, body metrics, InBody status, and active workout split directly from FastAPI &amp; MySQL.
+          </p>
+
+          <!-- Editable FastAPI Server URL -->
+          <div class="rounded-lg border border-edge bg-obsidian p-3.5">
+            <label for="serverUrlInput" class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted mb-1.5" data-i18n="serverUrlLabel">
+              FASTAPI SERVER URL (LOCAL OR CLOUD)
+            </label>
+            <input id="serverUrlInput" type="url" class="w-full px-3 py-2 rounded-md bg-surface border border-edge text-xs text-lime font-mono focus:outline-none focus:border-lime" />
+          </div>
+
+          <div id="portalError" class="hidden rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-400"></div>
+
+          <form onsubmit="handlePortalLogin(event)" class="space-y-3.5">
+            <div>
+              <label for="loginEmail" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="emailLabel">Email Address</label>
+              <input id="loginEmail" type="email" required placeholder="athlete@fithub.app" class="w-full px-4 py-3 rounded-lg bg-obsidian border border-edge text-sm text-white focus:outline-none focus:border-lime" />
+            </div>
+            <div>
+              <label for="loginPassword" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="passLabel">Password</label>
+              <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-lg bg-obsidian border border-edge text-sm text-white focus:outline-none focus:border-lime" />
+            </div>
+
+            <button id="loginSubmitBtn" type="submit" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]">
+              <span data-i18n="signInBtn">SIGN IN &amp; LOAD MY DATA</span>
+            </button>
+          </form>
+
+          <div class="relative flex items-center py-1">
+            <div class="flex-grow border-t border-edge"></div>
+            <span class="px-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500" data-i18n="orText">OR</span>
+            <div class="flex-grow border-t border-edge"></div>
+          </div>
+
+          <button type="button" onclick="loadDemoAccount()" class="w-full py-3 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase tracking-wider text-zinc-200 hover:text-lime transition-colors">
+            ⚡ <span data-i18n="demoBtn">Try Demo Account</span>
+          </button>
+        </div>
+
+        <!-- Authenticated Member Dashboard View -->
+        <div id="portalDashView" class="hidden space-y-4">
+          <div class="p-4 rounded-lg bg-obsidian border border-lime/40 flex items-center justify-between gap-3">
+            <div>
+              <span id="dashSyncBadge" class="inline-block px-2 py-0.5 rounded bg-lime/15 text-lime text-[10px] font-extrabold uppercase tracking-wider mb-1">MYSQL SYNCED</span>
+              <h4 id="dashName" class="text-lg font-extrabold text-white">Fit Hub Athlete</h4>
+              <p id="dashEmail" class="text-xs text-muted">athlete@fithub.app</p>
+            </div>
+            <button type="button" onclick="logoutPortal()" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-bold" data-i18n="logoutBtn">
+              Sign Out
+            </button>
+          </div>
+
+          <!-- Synced Stats Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+            <div class="p-3 rounded-lg bg-elevated border border-edge">
+              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dHeight">Height</p>
+              <p id="dashHeight" class="font-display text-xl text-white mt-0.5">178 cm</p>
+            </div>
+            <div class="p-3 rounded-lg bg-elevated border border-edge">
+              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dWeight">Weight</p>
+              <p id="dashWeight" class="font-display text-xl text-lime mt-0.5">75 kg</p>
+            </div>
+            <div class="p-3 rounded-lg bg-elevated border border-edge">
+              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dSync">Theme / Lang</p>
+              <p id="dashSyncPrefs" class="font-display text-lg text-white mt-1 uppercase">DARK • AR</p>
+            </div>
+            <div class="p-3 rounded-lg bg-elevated border border-edge">
+              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dInBody">InBody</p>
+              <p id="dashInBody" class="font-display text-lg text-lime mt-1 uppercase">SAVED</p>
+            </div>
+          </div>
+
+          <!-- Active Workout Split -->
+          <div class="p-4 rounded-lg bg-obsidian border border-edge">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-lime" data-i18n="dSplitLabel">ACTIVE WORKOUT SPLIT</span>
+              <span id="dashSplitMeta" class="text-[11px] font-bold text-muted">4 Days / Week</span>
+            </div>
+            <h5 id="dashSplitTitle" class="font-display text-2xl uppercase text-white mb-3">4-Day Upper / Lower Plan</h5>
+            <div id="dashSplitDays" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <button type="button" onclick="closePortalModal(); openApkModal();" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]">
+            <span data-i18n="dOpenApp">CONTINUE ON ANDROID APP ↗</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: PROGRAM DETAILS MODAL ==================== -->
+  <div id="programModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-card w-full max-w-md rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
+        <span id="progTag" class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-lime">01 / BUILD POWER</span>
+        <button type="button" onclick="closeProgramModal()" aria-label="Close" class="w-8 h-8 rounded-lg border border-edge bg-surface hover:border-lime text-muted hover:text-white flex items-center justify-center transition-colors">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <h3 id="progTitle" class="font-display text-3xl uppercase text-white">STRENGTH TRAINING</h3>
+        <p id="progDesc" class="text-sm text-zinc-300 leading-relaxed"></p>
+        <ul id="progBullets" class="space-y-2.5 text-xs text-zinc-200 pt-1"></ul>
+        <div class="pt-3 flex gap-3">
+          <button type="button" onclick="closeProgramModal(); openApkModal();" class="btn-lime flex-1 py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]" data-i18n="navDownload">DOWNLOAD APK</button>
+          <button type="button" onclick="closeProgramModal(); openPortalModal();" class="px-4 py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase text-white transition-colors" data-i18n="navLogin">MEMBER LOGIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: WORKOUT ROW ACTION PROMPT ==================== -->
+  <div id="sessionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="modal-card w-full max-w-sm rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
+        <span id="sessModalTime" class="text-xs font-extrabold uppercase tracking-widest text-lime">06:30 AM</span>
+        <button type="button" onclick="closeSessionModal()" aria-label="Close" class="w-8 h-8 rounded-lg border border-edge bg-surface hover:border-lime text-muted hover:text-white flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <p id="sessModalCat" class="text-[11px] font-bold uppercase tracking-widest text-muted mb-1"></p>
+          <h3 id="sessModalTitle" class="font-display text-3xl uppercase text-white leading-none"></h3>
+        </div>
+        <p class="text-xs text-zinc-300 leading-relaxed" data-i18n="sessPromptDesc">
+          Track live sets, view offline exercise GIFs, and log new PRs for this session inside the Fit Hub Android app or check your synced split in the Member Portal.
+        </p>
+        <div class="flex flex-col gap-2.5 pt-1">
+          <button type="button" onclick="closeSessionModal(); openApkModal();" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]" data-i18n="heroBtnDownload">DOWNLOAD APK ↗</button>
+          <button type="button" onclick="closeSessionModal(); openPortalModal();" class="w-full py-3 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase tracking-wider text-white transition-colors" data-i18n="navLogin">MEMBER LOGIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // =========================================================================
+    // CONFIGURATION: Linked directly to GitHub Releases & Cloudflare Tunnel
+    // =========================================================================
+    const APK_DOWNLOAD_URL = "https://github.com/MahmoudEssameldien/fithub-site/releases/latest/download/FitHub.apk";
+    let API_BASE_URL = "https://receiving-ambien-strengths-dealers.trycloudflare.com";
+
+    document.getElementById("serverUrlInput").value = API_BASE_URL;
+
+    // =========================================================================
+    // 1. STATE & BILINGUAL TRANSLATION DICTIONARY (EN <-> AR RTL)
+    // =========================================================================
+    let currentLang = "en";
+    let heroIndex = 0;
+    let selectedDay = "MON";
+    let heroAutoTimer = null;
+
+    const i18n = {
+      en: {
+        announcement: "UNLOCK YOUR STRONGEST SELF — DOWNLOAD FIT HUB & START TRAINING TODAY",
+        navAbout: "ABOUT",
+        navPrograms: "PROGRAMS",
+        navSchedule: "SCHEDULE",
+        navPlans: "PLANS",
+        navLogin: "MEMBER LOGIN",
+        navDownload: "DOWNLOAD APK",
+        heroEyebrow: "YOUR STRONGER SELF STARTS HERE",
+        heroLine1: "THE WORK",
+        heroLine2a: "HITS ",
+        heroLine2b: "DIFFERENT.",
+        heroSubtitle: "No shortcuts. Track every rep and PR, scan meals with AI for live macros, build InBody diet plans, and keep everything synced 24/7 in MySQL cloud storage.",
+        heroBtnDownload: "DOWNLOAD APK",
+        heroBtnExplore: "EXPLORE PROGRAMS",
+        heroVertical: "BUILT TO GET STRONGER",
+        heroMotto: "SHOW UP. PUT IN THE WORK. REPEAT.",
+        heroScroll: "SCROLL TO EXPLORE",
+        mq1: "STRENGTH",
+        mq2: "DISCIPLINE",
+        mq3: "ENDURANCE",
+        mq4: "NO EXCUSES",
+        mq5: "EVERY REP COUNTS",
+        mq6: "SMART NUTRITION",
+        s1Eyebrow: "01 / FIND YOUR EDGE",
+        s1Title1: "TRAIN YOUR",
+        s1Title2: "WAY.",
+        s1Desc: "Whatever your starting point, Fit Hub adapts to your body, equipment, and goals to keep your momentum moving forward.",
+        p1Tag: "01 / BUILD POWER",
+        p1Title: "STRENGTH TRAINING",
+        p1Desc: "Smart progressive overload, PR tracking, and custom splits.",
+        p2Tag: "02 / PUSH FURTHER",
+        p2Title: "HIIT & CONDITIONING",
+        p2Desc: "High-energy fat-loss sessions for gym and home with rest timers.",
+        p3Tag: "03 / SMART FUEL",
+        p3Title: "INBODY & NUTRITION",
+        p3Desc: "Snap your meal for live macros and generate custom InBody diets.",
+        exploreProgram: "EXPLORE PROGRAM",
+        badgeTitle: "ZERO\nLIMITS",
+        badgeSub: "ALL IN. EVERY DAY.",
+        s2Eyebrow: "02 / THE FIT HUB MINDSET",
+        s2Title1: "MORE THAN",
+        s2Title2: "JUST AN",
+        s2Title3: "APP.",
+        s2P1: "We're here for the early risers, the last-rep fighters, and everyone committed to leveling up. Fit Hub unifies guided workouts, offline exercise GIFs, AI meal calorie scanning, and custom InBody diets under one clean platform.",
+        s2P2: "Every body metric, preference, PR, and meal log is backed up automatically to your MySQL cloud account — so even if you reinstall or switch phones, you pick up right where you left off.",
+        f1: "AI MEAL SCANNER",
+        f2: "OFFLINE EXERCISE GIFS",
+        f3: "INBODY DIET PLANS",
+        f4: "FULL CLOUD SYNC",
+        s2Cta: "DOWNLOAD FIT HUB",
+        stat1: "CLOUD SYNC EVERY DAY",
+        stat2: "EXERCISES & OFFLINE GIFS",
+        stat3: "UNIFIED FITNESS HUB",
+        stat4: "COMMITMENT TO PROGRESS",
+        s3Eyebrow: "03 / SHOW UP. PUT IN WORK.",
+        s3Title1: "FIND YOUR",
+        s3Title2: "NEXT WORKOUT.",
+        s3Desc: "Discover structured sessions tailored to your weekly split. Select any day below to preview your lineup.",
+        s4Eyebrow: "04 / INVEST IN YOURSELF",
+        s4Title1: "YOUR GOALS.",
+        s4Title2: "YOUR PLAN.",
+        s4Desc: "Start free today and unlock smart tracking, macro vision, and InBody coaching as you grow.",
+        plan1Eyebrow: "THE ESSENTIALS",
+        plan1Name: "STARTER",
+        plan1Sub: "Everything you need to start logging.",
+        plan1Price: "FREE",
+        plan1Unit: "/ forever",
+        plan1F1: "Workout logger & smart rest timer",
+        plan1F2: "Full exercise library & offline GIFs",
+        plan1F3: "Daily calorie & macro tracker",
+        plan1F4: "Light & Dark mode (EN / AR)",
+        plan1Btn: "CHOOSE STARTER",
+        plan2Eyebrow: "MOST POPULAR",
+        plan2Name: "PRO ATHLETE",
+        plan2Sub: "Full AI nutrition, InBody & cloud sync.",
+        plan2Unit: "/ v1.0 launch access",
+        plan2F1: "Everything in Starter",
+        plan2F2: "AI Meal Photo Analyzer + oil sliders",
+        plan2F3: "InBody Report & Diet Generator",
+        plan2F4: "PR Progression & Consistency Grid",
+        plan2F5: "Full MySQL Cloud Sync",
+        plan2Btn: "CHOOSE PRO ATHLETE",
+        plan3Eyebrow: "ALL-IN COACHING",
+        plan3Name: "ELITE COACHING",
+        plan3Sub: "Custom programming & multi-device portal.",
+        plan3Price: "COMING SOON",
+        plan3F1: "Everything in Pro Athlete",
+        plan3F2: "Custom Split Builder & balance AI",
+        plan3F3: "Priority feature & model access",
+        plan3F4: "Multi-device Web & Mobile portal",
+        plan3Btn: "OPEN MEMBER PORTAL",
+        s5Eyebrow: "05 / THE COMMUNITY",
+        s5Title1: "THE WORK",
+        s5Title2: "SPEAKS.",
+        s5Desc: "Authentic stories, PR milestones, and real transformations from Fit Hub athletes.",
+        rev1: "\"The AI meal scanner with hidden oil sliders completely dialed in my cut. I snap my plate, adjust grams in seconds, and hit my protein target every day.\"",
+        rev1Name: "KARIM HASSAN",
+        rev1Role: "Upper / Lower Split • -9 kg Cut",
+        rev2: "\"Uploading my InBody sheet and instantly getting a realistic diet plan changed everything. When I switched phones, my entire profile and PR history synced right back.\"",
+        rev2Name: "SARA MAHMOUD",
+        rev2Role: "Pro Athlete • Body Recomp",
+        rev3: "\"Offline exercise GIFs, live set tracking, and the 8-week consistency heatmap keep me locked in. Zero distractions — just pure focus on beating last week's numbers.\"",
+        rev3Name: "YOUSSEF ADEL",
+        rev3Role: "PPL Strength • +25 kg Bench PR",
+        ctaEyebrow: "YOUR NEXT CHAPTER STARTS HERE",
+        ctaLine1: "DON'T JUST WISH.",
+        ctaLine2: "GET TO WORK.",
+        ctaBtn: "DOWNLOAD FIT HUB APK",
+        footerTagline: "Train harder. Fuel smarter. Show up for the person you're becoming — synced 24/7 across Android and Web.",
+        footExplore: "EXPLORE",
+        footStart: "GET STARTED",
+        footContact: "CONTACT",
+        footContactDesc: "Ready to start or need help connecting your account? Reach out anytime.",
+        footBuilt: "BUILT FOR MORE. EVERY SINGLE DAY.",
+        apkTitle: "DOWNLOAD FIT HUB APK",
+        apkGuideTitle: "QUICK ANDROID INSTALL GUIDE",
+        apkStep1: "Tap Download below to save the signed Fit Hub APK file directly on your Android phone.",
+        apkStep2: "Open the downloaded file and allow \"Install unknown apps\" for your browser if prompted.",
+        apkStep3: "Sign in with your account — your workouts, PRs, InBody report, and theme sync automatically.",
+        apkBtn: "DOWNLOAD DIRECT APK",
+        portalTitle: "MEMBER CLOUD PORTAL",
+        portalDesc: "Sign in with your Fit Hub credentials to fetch your live profile, body metrics, InBody status, and active workout split directly from FastAPI & MySQL.",
+        serverUrlLabel: "FASTAPI SERVER URL (LOCAL OR CLOUD)",
+        emailLabel: "Email Address",
+        passLabel: "Password",
+        signInBtn: "SIGN IN & LOAD MY DATA",
+        orText: "OR",
+        demoBtn: "Try Demo Account",
+        logoutBtn: "Sign Out",
+        dHeight: "Height",
+        dWeight: "Weight",
+        dSync: "Theme / Lang",
+        dInBody: "InBody",
+        dSplitLabel: "ACTIVE WORKOUT SPLIT",
+        dOpenApp: "CONTINUE ON ANDROID APP ↗",
+        sessPromptDesc: "Track live sets, view offline exercise GIFs, and log new PRs for this session inside the Fit Hub Android app or check your synced split in the Member Portal."
+      },
+      ar: {
+        announcement: "اكتشف نسختك الأقوى — حمّل تطبيق FIT HUB وابدأ تمرينك النهاردة",
+        navAbout: "عن التطبيق",
+        navPrograms: "البرامج",
+        navSchedule: "الجدول",
+        navPlans: "الباقات",
+        navLogin: "دخول الأعضاء",
+        navDownload: "تحميل APK",
+        heroEyebrow: "نسختك الأقوى بتبدأ من هنا",
+        heroLine1: "شغلك في الجيم",
+        heroLine2a: "هيبقى ",
+        heroLine2b: "بمستوى تاني.",
+        heroSubtitle: "من غير اختصارات. سجّل كل عدة ورقم قياسي PR، صوّر وجبتك لحساب الماكروز بالذكاء الاصطناعي، ابنِ خطة دايت من الـ InBody، وخلّي بياناتك متزامنة 24/7 في MySQL.",
+        heroBtnDownload: "تحميل APK",
+        heroBtnExplore: "استكشف البرامج",
+        heroVertical: "مصمم لتكون أقوى",
+        heroMotto: "احضر. اتمرن بجد. كرّر.",
+        heroScroll: "اسحب للاستكشاف",
+        mq1: "القوة",
+        mq2: "الانضباط",
+        mq3: "التحمّل",
+        mq4: "بلا أعذار",
+        mq5: "كل عدة بتفرق",
+        mq6: "تغذية ذكية",
+        s1Eyebrow: "01 / اكتشف قوتك",
+        s1Title1: "اتمرن",
+        s1Title2: "بطريقتك.",
+        s1Desc: "مهما كان مستواك، Fit Hub بيتكيّف مع جسمك وأدواتك وأهدافك عشان يحافظ على تطورك المستمر.",
+        p1Tag: "01 / بناء القوة",
+        p1Title: "تمارين القوة",
+        p1Desc: "زيادة أوزان تدريجية ذكية، متابعة PR، وجداول مخصصة.",
+        p2Tag: "02 / ارفع اللياقة",
+        p2Title: "HIIT واللياقة",
+        p2Desc: "جلسات حرق دهون عالية الطاقة للجيم والبيت مع مؤقت راحة.",
+        p3Tag: "03 / تغذية ذكية",
+        p3Title: "InBody والتغذية",
+        p3Desc: "صوّر وجبتك للماكروز اللحظية وولّد خطط دايت من الـ InBody.",
+        exploreProgram: "استكشف البرنامج",
+        badgeTitle: "بلا\nحدود",
+        badgeSub: "بكل طاقتك. كل يوم.",
+        s2Eyebrow: "02 / عقلية FIT HUB",
+        s2Title1: "أكتر من",
+        s2Title2: "مجرد",
+        s2Title3: "تطبيق.",
+        s2P1: "احنا هنا لكل شخص جاد في التمرين والتطور. Fit Hub بيجمعلك التمارين الموجهة، صور GIF أوفلاين للتمارين، تحليل سعرات الوجبات بالصورة، وخطط InBody مخصصة في منصة واحدة نظيفة.",
+        s2P2: "كل قياس جسم، وتفضيل، ورقم PR، وسجل وجبات بيتحفظ أوتوماتيك في حسابك السحابي على MySQL — حتى لو مسحت التطبيق أو غيرت موبايلك، هتكمل من آخر نقطة وقفت عندها.",
+        f1: "محلّل الوجبات الذكي",
+        f2: "صور تمارين GIF أوفلاين",
+        f3: "خطط دايت InBody",
+        f4: "مزامنة سحابية كاملة",
+        s2Cta: "حمّل FIT HUB",
+        stat1: "مزامنة سحابية كل يوم",
+        stat2: "تمرين وGIF أوفلاين",
+        stat3: "منصة لياقة موحدة",
+        stat4: "التزام بالتطور",
+        s3Eyebrow: "03 / التزم. نفّذ.",
+        s3Title1: "اختر",
+        s3Title2: "تمرينتك الجاية.",
+        s3Desc: "استعرض جلسات التمرين المنظمة على مدار الأسبوع. اختار أي يوم تحت عشان تشوف التمارين المقترحة.",
+        s4Eyebrow: "04 / استثمر في نفسك",
+        s4Title1: "أهدافك.",
+        s4Title2: "خطتك.",
+        s4Desc: "ابدأ مجاناً النهاردة واستمتع بتسجيل التمارين وتحليل الوجبات وخطط الـ InBody.",
+        plan1Eyebrow: "الأساسيات",
+        plan1Name: "STARTER",
+        plan1Sub: "كل اللي محتاجه عشان تبدأ تسجّل تمرينك.",
+        plan1Price: "مجاني",
+        plan1Unit: "/ للأبد",
+        plan1F1: "متابع التمارين ومؤقت الراحة الذكي",
+        plan1F2: "مكتبة التمارين الكاملة مع GIF أوفلاين",
+        plan1F3: "متابع السعرات والماكروز اليومي",
+        plan1F4: "وضع فاتح وداكن (عربي / إنجليزي)",
+        plan1Btn: "اختر STARTER",
+        plan2Eyebrow: "الأكثر اختياراً",
+        plan2Name: "PRO ATHLETE",
+        plan2Sub: "تغذية ذكية، InBody ومزامنة سحابية كاملة.",
+        plan2Unit: "/ إطلاق v1.0",
+        plan2F1: "كل مميزات باقة Starter",
+        plan2F2: "محلّل صور الوجبات + شريط الزيت المخفي",
+        plan2F3: "قراءة فحص InBody وتوليد الدايت",
+        plan2F4: "تطور أرقام PR وخريطة الالتزام",
+        plan2F5: "مزامنة سحابية كاملة مع MySQL",
+        plan2Btn: "اختر PRO ATHLETE",
+        plan3Eyebrow: "تدريب متكامل",
+        plan3Name: "ELITE COACHING",
+        plan3Sub: "برامج مخصصة وبوابة ويب وموبايل.",
+        plan3Price: "قريباً",
+        plan3F1: "كل مميزات باقة Pro Athlete",
+        plan3F2: "صانع جدول مخصص مع ذكاء التوازن",
+        plan3F3: "أولوية في المميزات والتحديثات الجديدة",
+        plan3F4: "بوابة ويب وموبايل متكاملة للأعضاء",
+        plan3Btn: "افتح بوابة الأعضاء",
+        s5Eyebrow: "05 / مجتمع الأبطال",
+        s5Title1: "النتائج",
+        s5Title2: "بتتكلم.",
+        s5Desc: "تجارب حقيقية، أرقام PR جديدة، وتحولات فعلية من رياضيي Fit Hub.",
+        rev1: "\"محلّل الوجبات مع شريط الزيت المخفي ظبّطلي التنشيف بالكامل. بصوّر الطبق وأعدّل الجرامات في ثواني وأقفل البروتين يومياً.\"",
+        rev1Name: "كريم حسن",
+        rev1Role: "جدول علوي / سفلي • تنشيف -9 كجم",
+        rev2: "\"ارفع صورة الـ InBody ويطلّعلي خطة دايت واقعية في لحظة، ده غير إن كل بياناتي وأرقامي رجعت أول ما غيرت الموبايل.\"",
+        rev2Name: "سارة محمود",
+        rev2Role: "عضو Pro • إعادة تكوين الجسم",
+        rev3: "\"صور التمارين الأوفلاين ومتابع المجموعات وخريطة الالتزام 8 أسابيع بيخلوني مركز تماماً في كسر أرقام الأسبوع اللي فات.\"",
+        rev3Name: "يوسف عادل",
+        rev3Role: "جدول قوة PPL • +25 كجم بنش PR",
+        ctaEyebrow: "فصلك الجديد بيبدأ هنا",
+        ctaLine1: "متكتفيش بالتمني.",
+        ctaLine2: "انزل واشتغل.",
+        ctaBtn: "حمّل FIT HUB APK",
+        footerTagline: "اتمرن أقوى. كل أصح. كل تمارينك وبياناتك متزامنة 24/7 بين الأندرويد والويب.",
+        footExplore: "استكشف",
+        footStart: "ابدأ الآن",
+        footContact: "تواصل معنا",
+        footContactDesc: "جاهز تبدأ أو محتاج مساعدة في ربط حسابك؟ ابعتلنا في أي وقت.",
+        footBuilt: "صُمّم للأفضل. كل يوم.",
+        apkTitle: "تحميل تطبيق FIT HUB APK",
+        apkGuideTitle: "دليل التثبيت السريع للأندرويد",
+        apkStep1: "اضغط على تحميل تحت عشان تحفظ ملف Fit Hub APK مباشرة على موبايلك.",
+        apkStep2: "افتح الملف ووافق على \"التثبيت من هذا المصدر\" لو ظهرلك تنبيه أندرويد.",
+        apkStep3: "سجّل دخولك بحسابك — هتلاقي تمارينك وأرقام PR والـ InBody رجعوا أوتوماتيك.",
+        apkBtn: "تحميل ملف APK مباشرة",
+        portalTitle: "بوابة الأعضاء السحابية",
+        portalDesc: "سجّل دخولك بحسابك في Fit Hub لسحب بروفايلك وقياسات جسمك وحالة الـ InBody وجدول تمرينك مباشرة من FastAPI وMySQL.",
+        serverUrlLabel: "رابط سيرفر FASTAPI (محلي أو سحابي)",
+        emailLabel: "البريد الإلكتروني",
+        passLabel: "كلمة المرور",
+        signInBtn: "دخول وسحب بياناتي",
+        orText: "أو",
+        demoBtn: "جرّب حساب تجريبي",
+        logoutBtn: "تسجيل خروج",
+        dHeight: "الطول",
+        dWeight: "الوزن",
+        dSync: "المظهر / اللغة",
+        dInBody: "الـ InBody",
+        dSplitLabel: "جدول التمرين النشط",
+        dOpenApp: "أكمل على تطبيق الأندرويد ↗",
+        sessPromptDesc: "سجّل مجموعاتك مباشرة، شاهد حركة التمارين GIF أوفلاين، واكسر أرقام PR جديدة من تطبيق Fit Hub أو راجع جدولك من بوابة الأعضاء."
+      }
+    };
+
+    // Day labels for schedule pills
+    const dayLabels = {
+      MON: { en: "MON", ar: "الإثنين" },
+      TUE: { en: "TUE", ar: "الثلاثاء" },
+      WED: { en: "WED", ar: "الأربعاء" },
+      THU: { en: "THU", ar: "الخميس" },
+      FRI: { en: "FRI", ar: "الجمعة" },
+      SAT: { en: "SAT", ar: "السبت" }
+    };
+
+    // Weekly Schedule Sessions (4 rows per day)
+    const scheduleByDay = {
+      MON: [
+        { time: "06:30 AM • 55 MIN", en: "UPPER BODY STRENGTH & BICEPS", ar: "قوة الجزء العلوي والبايسبس", catEn: "Strength Training", catAr: "تمارين القوة" },
+        { time: "09:00 AM • 40 MIN", en: "FULL BODY HIIT BURN", ar: "حرق كامل HIIT", catEn: "Conditioning", catAr: "لياقة وحرق" },
+        { time: "05:30 PM • 50 MIN", en: "PUSH POWER — CHEST & SHOULDERS", ar: "يوم الدفع — صدر وأكتاف", catEn: "Hypertrophy", catAr: "ضخامة عضلية" },
+        { time: "07:00 PM • 30 MIN", en: "MOBILITY & CORE STABILITY", ar: "مرونة المفاصل وثبات الكور", catEn: "Recovery & Core", catAr: "استشفاء وكور" }
+      ],
+      TUE: [
+        { time: "07:00 AM • 60 MIN", en: "LOWER BODY — SQUAT & QUADS", ar: "الجزء السفلي — سكوات وأماميات", catEn: "Lower Power", catAr: "قوة سفلية" },
+        { time: "10:00 AM • 35 MIN", en: "METCON FAT-LOSS CIRCUIT", ar: "دائرة حرق دهون ميتكون", catEn: "HIIT Conditioning", catAr: "كارديو عالي الشدة" },
+        { time: "06:00 PM • 50 MIN", en: "BACK WIDTH & REAR DELTS", ar: "توسيع الظهر والكتف الخلفي", catEn: "Pull Training", catAr: "تمارين السحب" },
+        { time: "07:30 PM • 25 MIN", en: "POSTURE & LOWER BACK CARE", ar: "تقوية أسفل الظهر والقوام", catEn: "Mobility", catAr: "مرونة واستشفاء" }
+      ],
+      WED: [
+        { time: "06:30 AM • 35 MIN", en: "ACTIVE RECOVERY & FLOW", ar: "استشفاء نشط وإطالات", catEn: "Mobility & Recovery", catAr: "استشفاء ومرونة" },
+        { time: "12:00 PM • 20 MIN", en: "INBODY & MACRO CHECK-IN", ar: "مراجعة الـ InBody والماكروز", catEn: "Smart Nutrition", catAr: "تغذية ذكية" },
+        { time: "05:30 PM • 40 MIN", en: "ZONE-2 ENDURANCE CARDIO", ar: "كارديو تحمّل متوسط الشدة", catEn: "Endurance", catAr: "تحمّل ولياقة" },
+        { time: "07:00 PM • 30 MIN", en: "CORE & ABS DEFINITION", ar: "نحت وتقوية عضلات البطن", catEn: "Core Focus", catAr: "تمارين البطن" }
+      ],
+      THU: [
+        { time: "06:30 AM • 55 MIN", en: "UPPER HYPERTROPHY B", ar: "ضخامة الجزء العلوي B", catEn: "Muscle Building", catAr: "بناء عضلات" },
+        { time: "09:30 AM • 35 MIN", en: "HOME BODYWEIGHT HIIT", ar: "حرق HIIT في البيت بدون أدوات", catEn: "Home Conditioning", catAr: "تمرين منزلي" },
+        { time: "05:30 PM • 50 MIN", en: "ARMS & SHOULDERS SCULPT", ar: "تفصيل الذراعين والأكتاف", catEn: "Isolation & Pump", catAr: "عزل وتفاصيل" },
+        { time: "07:00 PM • 25 MIN", en: "DEEP STRETCH & BREATHING", ar: "إطالة عميقة وتنفس", catEn: "Recovery", catAr: "استشفاء عضلي" }
+      ],
+      FRI: [
+        { time: "07:00 AM • 60 MIN", en: "HAMSTRINGS, GLUTES & CALVES", ar: "خلفية ومؤخرة وسمانة", catEn: "Lower Hypertrophy", catAr: "أرجل وسفلي" },
+        { time: "10:00 AM • 40 MIN", en: "ATHLETIC FUNCTIONAL FIT", ar: "لياقة رياضية وظيفية", catEn: "Functional Training", catAr: "تدريب وظيفي" },
+        { time: "06:00 PM • 50 MIN", en: "DEADLIFT & PULL STRENGTH", ar: "ديدليفت وقوة السحب", catEn: "Compound Power", catAr: "تمارين مركّبة" },
+        { time: "07:30 PM • 30 MIN", en: "CORE POWER & ROTATION", ar: "قوة الكور والجذع", catEn: "Core Stability", catAr: "ثبات الكور" }
+      ],
+      SAT: [
+        { time: "08:00 AM • 55 MIN", en: "FULL BODY COMPOUND LIFTS", ar: "تمارين مركّبة للجسم كامل", catEn: "Strength Training", catAr: "تمارين القوة" },
+        { time: "10:30 AM • 30 MIN", en: "WEEKEND HIIT FINISHER", ar: "جلسة حرق ختامية HIIT", catEn: "Conditioning", catAr: "لياقة وحرق" },
+        { time: "04:00 PM • 20 MIN", en: "WEEKLY PR & CONSISTENCY AUDIT", ar: "مراجعة أرقام PR والالتزام", catEn: "Fit Hub Analytics", catAr: "تحليلات Fit Hub" },
+        { time: "06:00 PM • 30 MIN", en: "MOBILITY RESET SESSION", ar: "فك عضلي ومرونة شاملة", catEn: "Recovery", catAr: "استشفاء" }
+      ]
+    };
+
+    // Program Modal Data
+    const programs = [
+      {
+        tagEn: "01 / BUILD POWER", tagAr: "01 / بناء القوة",
+        titleEn: "STRENGTH TRAINING", titleAr: "تمارين القوة",
+        descEn: "Structured hypertrophy and strength splits (Upper/Lower, PPL, or Custom Builder) with automatic PR alerts, previous weight memory, and offline exercise GIF previews.",
+        descAr: "جداول منظمة للقوة والضخامة (علوي/سفلي، PPL، أو بناء جدولك بنفسك) مع تنبيهات PR تلقائية وحفظ آخر أوزان ومعاينة التمارين أوفلاين.",
+        bulletsEn: [
+          "Live set-by-set weight & rep matrix",
+          "Automatic PR detection & progression charts",
+          "Offline GIF library for 100+ exercises"
+        ],
+        bulletsAr: [
+          "جدول مباشر لتسجيل الوزن والعدات لكل مجموعة",
+          "رصد تلقائي للأرقام القياسية PR ومخططات التطور",
+          "مكتبة صور GIF أوفلاين لأكثر من 100 تمرين"
+        ]
+      },
+      {
+        tagEn: "02 / PUSH FURTHER", tagAr: "02 / ارفع اللياقة",
+        titleEn: "HIIT & CONDITIONING", titleAr: "HIIT واللياقة",
+        descEn: "Fast-paced fat-loss workouts built for both gym floors and home setups, paired with smart countdown rest timers and an 8-week consistency heatmap.",
+        descAr: "تمارين حرق دهون عالية الكثافة للجيم والبيت، مربوطة بمؤقت راحة ذكي وخريطة التزام لـ 8 أسابيع عشان تحافظ على الاستمرارية.",
+        bulletsEn: [
+          "Gym & Home zero-equipment workout modes",
+          "Smart rest countdown with sound & haptic cue",
+          "Weekly streak strip & 8-week consistency grid"
+        ],
+        bulletsAr: [
+          "وضع الجيم ووضع البيت بدون أدوات",
+          "مؤقت راحة ذكي مع تنبيه صوتي واهتزاز",
+          "شريط التزام أسبوعي وخريطة 8 أسابيع"
+        ]
+      },
+      {
+        tagEn: "03 / SMART FUEL", tagAr: "03 / تغذية ذكية",
+        titleEn: "INBODY & NUTRITION", titleAr: "InBody والتغذية",
+        descEn: "Snap a photo of your plate for instant calorie & macro breakdowns with gram and hidden-oil sliders, or upload your InBody sheet to generate a tailored meal plan.",
+        descAr: "صوّر طبقك لحساب السعرات والماكروز فوراً مع تعديل الجرامات والزيت المخفي، أو ارفع صورة الـ InBody لتوليد خطة دايت مخصصة.",
+        bulletsEn: [
+          "AI meal photo analyzer + gram & hidden oil sliders",
+          "Automatic InBody SMM, BFM, PBF & BMR extraction",
+          "Full diet plan & meal logs synced to MySQL"
+        ],
+        bulletsAr: [
+          "محلّل وجبات بالصورة مع تعديل الجرامات والزيت المخفي",
+          "استخراج تلقائي لبيانات الـ InBody (الوزن، العضلات، الدهون، الحرق)",
+          "حفظ خطط الدايت والوجبات تلقائياً في MySQL"
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. HERO 3-SLIDE INTERACTIVE SWITCHER
+    // =========================================================================
+    function setHeroSlide(idx) {
+      heroIndex = (idx + 3) % 3;
+      for (let i = 0; i < 3; i++) {
+        const el = document.getElementById("heroSlide" + i);
+        if (el) el.classList.toggle("active", i === heroIndex);
+      }
+
+      document.querySelectorAll("[data-hero-dash]").forEach((dash, i) => {
+        dash.className = i === heroIndex
+          ? "w-8 h-[3px] bg-lime rounded-full transition-all"
+          : "w-5 h-[3px] bg-zinc-600 hover:bg-zinc-400 rounded-full transition-all";
+      });
+
+      const counter = document.getElementById("heroSlideCounter");
+      if (counter) {
+        counter.innerHTML = `<span class="text-lime">0${heroIndex + 1}</span> / 03`;
+      }
+      resetHeroAutoTimer();
+    }
+
+    function stepHeroSlide(delta) {
+      setHeroSlide(heroIndex + delta);
+    }
+
+    function resetHeroAutoTimer() {
+      if (heroAutoTimer) clearInterval(heroAutoTimer);
+      heroAutoTimer = setInterval(() => {
+        setHeroSlide(heroIndex + 1);
+      }, 6500);
+    }
+
+    // =========================================================================
+    // 3. LANGUAGE TOGGLE (EN LTR <-> AR RTL)
+    // =========================================================================
+    function setLanguage(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      html.setAttribute("lang", lang);
+      html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+
+      const dict = i18n[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (!dict[key]) return;
+        if (key === "badgeTitle") {
+          el.innerHTML = dict[key].replace("\n", "<br />");
+        } else {
+          el.textContent = dict[key];
+        }
+      });
+
+      document.getElementById("langToggleBtn").textContent = lang === "ar" ? "EN" : "العربية";
+      renderDayPills();
+      renderSchedule(selectedDay);
+    }
+
+    document.getElementById("langToggleBtn").addEventListener("click", () => {
+      setLanguage(currentLang === "en" ? "ar" : "en");
+    });
+
+    // =========================================================================
+    // 4. MOBILE MENU
+    // =========================================================================
+    function closeMobileMenu() {
+      document.getElementById("mobileMenu").classList.add("hidden");
+    }
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    // =========================================================================
+    // 5. INTERACTIVE WEEKLY SCHEDULE
+    // =========================================================================
+    function renderDayPills() {
+      const container = document.getElementById("dayPills");
+      const days = ["MON", "TUE", "WED", "THU", "FRI", "SAT"];
+      container.innerHTML = days.map((d) => {
+        const active = d === selectedDay;
+        const label = dayLabels[d][currentLang];
+        const cls = active
+          ? "px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em] bg-lime text-obsidian transition-all"
+          : "px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-[0.14em] bg-surface border border-edge text-zinc-300 hover:border-lime hover:text-white transition-all";
+        return `<button type="button" onclick="renderSchedule('${d}')" class="${cls}">${label}</button>`;
+      }).join("");
+    }
+
+    function renderSchedule(day) {
+      selectedDay = day;
+      renderDayPills();
+      const rows = scheduleByDay[day] || [];
+      const container = document.getElementById("scheduleRows");
+
+      container.innerHTML = rows.map((item, idx) => {
+        const title = currentLang === "ar" ? item.ar : item.en;
+        const cat = currentLang === "ar" ? item.catAr : item.catEn;
+        return `
+          <div onclick="openSessionModal('${day}', ${idx})" class="cursor-pointer group py-5 px-3 sm:px-5 hover:bg-surface/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-10">
+              <span class="text-[11px] font-extrabold uppercase tracking-[0.16em] text-lime sm:w-40 shrink-0">${item.time}</span>
+              <h3 class="font-display text-2xl sm:text-[26px] uppercase tracking-wide text-white group-hover:text-lime transition-colors">${title}</h3>
+            </div>
+            <div class="flex items-center justify-between sm:justify-end gap-8">
+              <span class="text-xs text-muted font-medium">${cat}</span>
+              <span class="text-muted group-hover:text-lime font-bold transition-transform group-hover:translate-x-0.5">↗</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. MODALS (APK, PORTAL, PROGRAM, SESSION)
+    // =========================================================================
+    function openApkModal() {
+      document.getElementById("apkNotice").classList.add("hidden");
+      document.getElementById("apkModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeApkModal() {
+      document.getElementById("apkModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function openPortalModal() {
+      document.getElementById("portalError").classList.add("hidden");
+      document.getElementById("portalModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closePortalModal() {
+      document.getElementById("portalModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function openProgramModal(idx) {
+      const p = programs[idx] || programs[0];
+      const isAr = currentLang === "ar";
+      document.getElementById("progTag").textContent = isAr ? p.tagAr : p.tagEn;
+      document.getElementById("progTitle").textContent = isAr ? p.titleAr : p.titleEn;
+      document.getElementById("progDesc").textContent = isAr ? p.descAr : p.descEn;
+      const list = isAr ? p.bulletsAr : p.bulletsEn;
+      document.getElementById("progBullets").innerHTML = list
+        .map((b) => `<li class="flex items-center gap-2.5"><span class="text-lime font-bold">✓</span><span>${b}</span></li>`)
+        .join("");
+      document.getElementById("programModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeProgramModal() {
+      document.getElementById("programModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function openSessionModal(day, idx) {
+      const item = (scheduleByDay[day] || [])[idx];
+      if (!item) return;
+      document.getElementById("sessModalTime").textContent = item.time;
+      document.getElementById("sessModalCat").textContent = currentLang === "ar" ? item.catAr : item.catEn;
+      document.getElementById("sessModalTitle").textContent = currentLang === "ar" ? item.ar : item.en;
+      document.getElementById("sessionModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+    function closeSessionModal() {
+      document.getElementById("sessionModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function triggerApkDownload() {
+      const notice = document.getElementById("apkNotice");
+      if (APK_DOWNLOAD_URL && APK_DOWNLOAD_URL !== "#") {
+        const a = document.createElement("a");
+        a.href = APK_DOWNLOAD_URL;
+        a.download = "FitHub.apk";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        notice.textContent = currentLang === "ar"
+          ? "بدأ تحميل FitHub.apk..."
+          : "Starting FitHub.apk download...";
+      } else {
+        notice.textContent = currentLang === "ar"
+          ? "جاهز للربط! ضع رابط ملف الـ APK (GitHub Releases أو Cloudflare R2) في متغير APK_DOWNLOAD_URL."
+          : "Ready to link! Replace APK_DOWNLOAD_URL in index.html with your GitHub Releases or Cloudflare R2 direct APK URL.";
+      }
+      notice.classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 7. MEMBER LOGIN & LIVE FASTAPI + MYSQL CLOUD SYNC PORTAL
+    // =========================================================================
+    function showPortalError(msg) {
+      const el = document.getElementById("portalError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function displayPortalDashboard({ user, state, workout, isDemo = false }) {
+      document.getElementById("portalLoginView").classList.add("hidden");
+      document.getElementById("portalDashView").classList.remove("hidden");
+
+      document.getElementById("dashSyncBadge").textContent = isDemo
+        ? (currentLang === "ar" ? "حساب معاينة تجريبي" : "DEMO PREVIEW ACCOUNT")
+        : (currentLang === "ar" ? "متزامن مباشرة مع MYSQL" : "LIVE MYSQL SYNCED");
+
+      document.getElementById("dashName").textContent = user.full_name || "Fit Hub Athlete";
+      document.getElementById("dashEmail").textContent = user.email || "";
+
+      const bp = (state && state.body_profile) || { height_cm: 178, weight_kg: 75, days_per_week: 4 };
+      const themeMode = (state && state.theme_mode) || "dark";
+      const appLang = (state && state.app_lang) || "ar";
+      const hasInBody = Boolean(state && state.inbody_state && state.inbody_state.inbody);
+
+      document.getElementById("dashHeight").textContent = `${bp.height_cm} cm`;
+      document.getElementById("dashWeight").textContent = `${bp.weight_kg} kg`;
+      document.getElementById("dashSyncPrefs").textContent = `${themeMode.toUpperCase()} • ${appLang.toUpperCase()}`;
+      document.getElementById("dashInBody").textContent = hasInBody
+        ? (currentLang === "ar" ? "محفوظ ✓" : "SAVED ✓")
+        : (currentLang === "ar" ? "غير مرفوع" : "PENDING");
+
+      const hasPlan = Boolean(workout && workout.has_plan && workout.plan);
+      const days = hasPlan ? (workout.plan.days || []) : [];
+      document.getElementById("dashSplitMeta").textContent = `${days.length || bp.days_per_week} ${currentLang === "ar" ? "أيام / أسبوع" : "Days / Week"}`;
+      document.getElementById("dashSplitTitle").textContent = hasPlan
+        ? (workout.plan.split_name_ar || "Active Fit Hub Split")
+        : (currentLang === "ar" ? "لا يوجد جدول تمرين بعد" : "No Saved Workout Split Yet");
+
+      const daysEl = document.getElementById("dashSplitDays");
+      if (days.length > 0) {
+        daysEl.innerHTML = days.slice(0, 5).map((d, i) => `
+          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-surface border border-edge">
+            <span class="font-semibold text-white">${d.day_title_ar || ("Day " + (i + 1))}</span>
+            <span class="text-lime font-bold">${(d.exercises || []).length} ${currentLang === "ar" ? "تمارين" : "Exercises"}</span>
+          </div>
+        `).join("");
+      } else {
+        daysEl.innerHTML = `<p class="text-muted text-xs">${currentLang === "ar" ? "افتح تطبيق الموبايل لتوليد وحفظ أول جدول تمرين لك." : "Open the mobile app to generate and save your first workout plan."}</p>`;
+      }
+    }
+
+    async function handlePortalLogin(e) {
+      e.preventDefault();
+      document.getElementById("portalError").classList.add("hidden");
+
+      const urlInput = document.getElementById("serverUrlInput").value.trim();
+      if (urlInput) API_BASE_URL = urlInput.replace(/\/+$/, "");
+
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const btn = document.getElementById("loginSubmitBtn");
+      const prevHtml = btn.innerHTML;
+
+      btn.disabled = true;
+      btn.textContent = currentLang === "ar" ? "جاري الاتصال بـ FastAPI..." : "SYNCING WITH FASTAPI...";
+
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.detail || `Server error (${res.status})`);
+        }
+
+        const user = data.user;
+        const [stateData, workoutData] = await Promise.all([
+          fetch(`${API_BASE_URL}/api/v1/user-state/${user.id}`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+          fetch(`${API_BASE_URL}/api/v1/workouts/latest/${user.id}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
+        ]);
+
+        displayPortalDashboard({ user, state: stateData, workout: workoutData, isDemo: false });
+      } catch (err) {
+        showPortalError(
+          currentLang === "ar"
+            ? `تعذر الاتصال بالسيرفر (${err.message}). تأكد إن FastAPI شغال أو اضغط "جرّب حساب تجريبي".`
+            : `Unable to reach FastAPI server (${err.message}). Make sure your backend is running or click "Try Demo Account".`
+        );
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = prevHtml;
+      }
+    }
+
+    function loadDemoAccount() {
+      displayPortalDashboard({
+        isDemo: true,
+        user: { id: 2, full_name: "Fit Hub Demo", email: "demo@fithub.app" },
+        state: {
+          app_lang: currentLang,
+          theme_mode: "dark",
+          body_profile: { gender: "male", height_cm: 180, weight_kg: 78, days_per_week: 4 },
+          inbody_state: { inbody: { weight_kg: 78, smm_kg: 37.5, pbf_percent: 14.8 } }
+        },
+        workout: {
+          has_plan: true,
+          plan: {
+            split_name_ar: currentLang === "ar" ? "جدول علوي / سفلي 4 أيام (تضخيم صافي)" : "4-Day Upper / Lower Strength Split",
+            days: [
+              { day_title_ar: currentLang === "ar" ? "اليوم 1: علوي قوة (صدر وظهر)" : "Day 1: Upper Strength (Chest & Back)", exercises: [1, 2, 3, 4, 5] },
+              { day_title_ar: currentLang === "ar" ? "اليوم 2: سفلي قوة (سكوات وأرجل)" : "Day 2: Lower Power (Squats & Quads)", exercises: [1, 2, 3, 4] },
+              { day_title_ar: currentLang === "ar" ? "اليوم 3: علوي ضخامة (كتف وذراع)" : "Day 3: Upper Hypertrophy (Shoulders & Arms)", exercises: [1, 2, 3, 4, 5] },
+              { day_title_ar: currentLang === "ar" ? "اليوم 4: سفلي وكور" : "Day 4: Lower & Core Stability", exercises: [1, 2, 3, 4] }
+            ]
+          }
+        }
+      });
+    }
+
+    function logoutPortal() {
+      document.getElementById("portalDashView").classList.add("hidden");
+      document.getElementById("portalLoginView").classList.remove("hidden");
+    }
+
+    // Close modals when clicking outside or pressing Escape
+    const modalMap = [
+      ["apkModal", closeApkModal],
+      ["portalModal", closePortalModal],
+      ["programModal", closeProgramModal],
+      ["sessionModal", closeSessionModal]
+    ];
+    modalMap.forEach(([id, fn]) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) fn();
+      });
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") modalMap.forEach(([, fn]) => fn());
+    });
+
+    // =========================================================================
+    // 8. SCROLL REVEAL & INITIALIZATION
+    // =========================================================================
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Initial render
+    renderSchedule("MON");
+    resetHeroAutoTimer();
+  </script>
+</body>
+</html>
