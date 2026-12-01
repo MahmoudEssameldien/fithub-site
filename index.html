@@ -177,15 +177,10 @@
         <a href="#plans" class="hover:text-white transition-colors" data-i18n="navPlans">PLANS</a>
       </nav>
 
-      <!-- Right: Language Toggle + Member Login + Download APK -->
+      <!-- Right: Language Toggle + Download APK -->
       <div class="flex items-center gap-2 sm:gap-2.5">
         <button id="langToggleBtn" type="button" class="px-3 py-2 rounded-lg border border-edge bg-surface hover:border-lime/70 text-xs font-bold text-zinc-200 hover:text-lime transition-colors">
           العربية
-        </button>
-
-        <button type="button" onclick="openPortalModal()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-edge bg-surface hover:border-lime text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-colors">
-          <span class="w-1.5 h-1.5 rounded-full bg-lime"></span>
-          <span data-i18n="navLogin">MEMBER LOGIN</span>
         </button>
 
         <button type="button" onclick="openApkModal()" class="btn-lime inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-[0.12em]">
@@ -209,7 +204,6 @@
         <a href="#programs" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navPrograms">PROGRAMS</a>
         <a href="#schedule" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navSchedule">SCHEDULE</a>
         <a href="#plans" onclick="closeMobileMenu()" class="p-3 rounded-lg bg-elevated hover:text-lime transition-colors" data-i18n="navPlans">PLANS</a>
-        <button type="button" onclick="closeMobileMenu(); openPortalModal();" class="col-span-2 p-3 rounded-lg bg-elevated border border-edge text-lime font-extrabold text-center" data-i18n="navLogin">MEMBER LOGIN</button>
       </div>
     </div>
   </header>
@@ -645,8 +639,8 @@
             </ul>
           </div>
 
-          <button type="button" onclick="openPortalModal()" class="w-full py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime hover:text-lime text-xs font-extrabold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2">
-            <span data-i18n="plan3Btn">OPEN MEMBER PORTAL</span> <span>↗</span>
+          <button type="button" onclick="openApkModal()" class="w-full py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime hover:text-lime text-xs font-extrabold uppercase tracking-[0.14em] transition-colors inline-flex items-center justify-center gap-2">
+            <span data-i18n="plan3Btn">GET STARTED</span> <span>↗</span>
           </button>
         </div>
       </div>
@@ -774,7 +768,6 @@
           <h4 class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-white mb-4" data-i18n="footStart">GET STARTED</h4>
           <ul class="space-y-2.5 text-xs text-muted">
             <li><button type="button" onclick="openApkModal()" class="hover:text-lime transition-colors" data-i18n="navDownload">Download APK</button></li>
-            <li><button type="button" onclick="openPortalModal()" class="hover:text-lime transition-colors" data-i18n="navLogin">Member Login</button></li>
             <li><a href="#reviews" class="hover:text-lime transition-colors" data-i18n="s5Eyebrow">Community</a></li>
           </ul>
         </div>
@@ -841,112 +834,7 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: MEMBER LOGIN & CLOUD PORTAL ==================== -->
-  <div id="portalModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-    <div class="modal-card w-full max-w-lg rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-2 h-2 rounded-full bg-lime"></span>
-          <h3 class="font-display text-xl uppercase tracking-wide text-white" data-i18n="portalTitle">MEMBER CLOUD PORTAL</h3>
-        </div>
-        <button type="button" onclick="closePortalModal()" aria-label="Close" class="w-8 h-8 rounded-lg border border-edge bg-surface hover:border-lime text-muted hover:text-white flex items-center justify-center transition-colors">✕</button>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-5">
-        <!-- Login Form View -->
-        <div id="portalLoginView" class="space-y-4">
-          <p class="text-xs text-muted leading-relaxed" data-i18n="portalDesc">
-            Sign in with your Fit Hub credentials to fetch your live profile, body metrics, InBody status, and active workout split directly from FastAPI &amp; MySQL.
-          </p>
-
-          <!-- Editable FastAPI Server URL -->
-          <div class="rounded-lg border border-edge bg-obsidian p-3.5">
-            <label for="serverUrlInput" class="block text-[10px] font-extrabold uppercase tracking-[0.18em] text-muted mb-1.5" data-i18n="serverUrlLabel">
-              FASTAPI SERVER URL (LOCAL OR CLOUD)
-            </label>
-            <input id="serverUrlInput" type="url" class="w-full px-3 py-2 rounded-md bg-surface border border-edge text-xs text-lime font-mono focus:outline-none focus:border-lime" />
-          </div>
-
-          <div id="portalError" class="hidden rounded-lg border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-400"></div>
-
-          <form onsubmit="handlePortalLogin(event)" class="space-y-3.5">
-            <div>
-              <label for="loginEmail" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="emailLabel">Email Address</label>
-              <input id="loginEmail" type="email" required placeholder="athlete@fithub.app" class="w-full px-4 py-3 rounded-lg bg-obsidian border border-edge text-sm text-white focus:outline-none focus:border-lime" />
-            </div>
-            <div>
-              <label for="loginPassword" class="block text-[11px] font-bold uppercase tracking-wider text-muted mb-1.5" data-i18n="passLabel">Password</label>
-              <input id="loginPassword" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-lg bg-obsidian border border-edge text-sm text-white focus:outline-none focus:border-lime" />
-            </div>
-
-            <button id="loginSubmitBtn" type="submit" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]">
-              <span data-i18n="signInBtn">SIGN IN &amp; LOAD MY DATA</span>
-            </button>
-          </form>
-
-          <div class="relative flex items-center py-1">
-            <div class="flex-grow border-t border-edge"></div>
-            <span class="px-3 text-[10px] font-bold uppercase tracking-widest text-zinc-500" data-i18n="orText">OR</span>
-            <div class="flex-grow border-t border-edge"></div>
-          </div>
-
-          <button type="button" onclick="loadDemoAccount()" class="w-full py-3 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase tracking-wider text-zinc-200 hover:text-lime transition-colors">
-            ⚡ <span data-i18n="demoBtn">Try Demo Account</span>
-          </button>
-        </div>
-
-        <!-- Authenticated Member Dashboard View -->
-        <div id="portalDashView" class="hidden space-y-4">
-          <div class="p-4 rounded-lg bg-obsidian border border-lime/40 flex items-center justify-between gap-3">
-            <div>
-              <span id="dashSyncBadge" class="inline-block px-2 py-0.5 rounded bg-lime/15 text-lime text-[10px] font-extrabold uppercase tracking-wider mb-1">MYSQL SYNCED</span>
-              <h4 id="dashName" class="text-lg font-extrabold text-white">Fit Hub Athlete</h4>
-              <p id="dashEmail" class="text-xs text-muted">athlete@fithub.app</p>
-            </div>
-            <button type="button" onclick="logoutPortal()" class="px-3 py-1.5 rounded-lg border border-red-500/40 text-red-400 hover:bg-red-500/10 text-xs font-bold" data-i18n="logoutBtn">
-              Sign Out
-            </button>
-          </div>
-
-          <!-- Synced Stats Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
-            <div class="p-3 rounded-lg bg-elevated border border-edge">
-              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dHeight">Height</p>
-              <p id="dashHeight" class="font-display text-xl text-white mt-0.5">178 cm</p>
-            </div>
-            <div class="p-3 rounded-lg bg-elevated border border-edge">
-              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dWeight">Weight</p>
-              <p id="dashWeight" class="font-display text-xl text-lime mt-0.5">75 kg</p>
-            </div>
-            <div class="p-3 rounded-lg bg-elevated border border-edge">
-              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dSync">Theme / Lang</p>
-              <p id="dashSyncPrefs" class="font-display text-lg text-white mt-1 uppercase">DARK • AR</p>
-            </div>
-            <div class="p-3 rounded-lg bg-elevated border border-edge">
-              <p class="text-[10px] uppercase tracking-wider text-muted font-bold" data-i18n="dInBody">InBody</p>
-              <p id="dashInBody" class="font-display text-lg text-lime mt-1 uppercase">SAVED</p>
-            </div>
-          </div>
-
-          <!-- Active Workout Split -->
-          <div class="p-4 rounded-lg bg-obsidian border border-edge">
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[10px] font-extrabold uppercase tracking-[0.18em] text-lime" data-i18n="dSplitLabel">ACTIVE WORKOUT SPLIT</span>
-              <span id="dashSplitMeta" class="text-[11px] font-bold text-muted">4 Days / Week</span>
-            </div>
-            <h5 id="dashSplitTitle" class="font-display text-2xl uppercase text-white mb-3">4-Day Upper / Lower Plan</h5>
-            <div id="dashSplitDays" class="space-y-1.5 text-xs"></div>
-          </div>
-
-          <button type="button" onclick="closePortalModal(); openApkModal();" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]">
-            <span data-i18n="dOpenApp">CONTINUE ON ANDROID APP ↗</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL 3: PROGRAM DETAILS MODAL ==================== -->
+  <!-- ==================== MODAL 2: PROGRAM DETAILS MODAL ==================== -->
   <div id="programModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="modal-card w-full max-w-md rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
@@ -959,13 +847,12 @@
         <ul id="progBullets" class="space-y-2.5 text-xs text-zinc-200 pt-1"></ul>
         <div class="pt-3 flex gap-3">
           <button type="button" onclick="closeProgramModal(); openApkModal();" class="btn-lime flex-1 py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]" data-i18n="navDownload">DOWNLOAD APK</button>
-          <button type="button" onclick="closeProgramModal(); openPortalModal();" class="px-4 py-3.5 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase text-white transition-colors" data-i18n="navLogin">MEMBER LOGIN</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL 4: WORKOUT ROW ACTION PROMPT ==================== -->
+  <!-- ==================== MODAL 3: WORKOUT ROW ACTION PROMPT ==================== -->
   <div id="sessionModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="modal-card w-full max-w-sm rounded-xl bg-surface border border-edge shadow-2xl overflow-hidden">
       <div class="px-6 py-4 border-b border-edge bg-elevated flex items-center justify-between">
@@ -978,11 +865,10 @@
           <h3 id="sessModalTitle" class="font-display text-3xl uppercase text-white leading-none"></h3>
         </div>
         <p class="text-xs text-zinc-300 leading-relaxed" data-i18n="sessPromptDesc">
-          Track live sets, view offline exercise GIFs, and log new PRs for this session inside the Fit Hub Android app or check your synced split in the Member Portal.
+          Track live sets, view offline exercise GIFs, and log new PRs for this session directly inside the Fit Hub Android app.
         </p>
         <div class="flex flex-col gap-2.5 pt-1">
           <button type="button" onclick="closeSessionModal(); openApkModal();" class="btn-lime w-full py-3.5 rounded-lg text-xs font-extrabold uppercase tracking-[0.14em]" data-i18n="heroBtnDownload">DOWNLOAD APK ↗</button>
-          <button type="button" onclick="closeSessionModal(); openPortalModal();" class="w-full py-3 rounded-lg border border-edge bg-elevated hover:border-lime text-xs font-bold uppercase tracking-wider text-white transition-colors" data-i18n="navLogin">MEMBER LOGIN</button>
         </div>
       </div>
     </div>
@@ -991,12 +877,9 @@
   <!-- ==================== JAVASCRIPT LOGIC ==================== -->
   <script>
     // =========================================================================
-    // CONFIGURATION: Linked directly to GitHub Releases & Railway Cloud
+    // CONFIGURATION: Linked directly to GitHub Releases
     // =========================================================================
     const APK_DOWNLOAD_URL = "https://github.com/MahmoudEssameldien/fithub-site/releases/latest/download/FitHub.apk";
-    let API_BASE_URL = "https://fithub-backend-2-production-c4b6d018.up.railway.app";
-
-    document.getElementById("serverUrlInput").value = API_BASE_URL;
 
     // =========================================================================
     // 1. STATE & BILINGUAL TRANSLATION DICTIONARY (EN <-> AR RTL)
@@ -1013,7 +896,6 @@
         navPrograms: "PROGRAMS",
         navSchedule: "SCHEDULE",
         navPlans: "PLANS",
-        navLogin: "MEMBER LOGIN",
         navDownload: "DOWNLOAD APK",
         heroEyebrow: "YOUR STRONGER SELF STARTS HERE",
         heroLine1: "THE WORK",
@@ -1098,7 +980,7 @@
         plan3F2: "Custom Split Builder & balance AI",
         plan3F3: "Priority feature & model access",
         plan3F4: "Multi-device Web & Mobile portal",
-        plan3Btn: "OPEN MEMBER PORTAL",
+        plan3Btn: "GET STARTED",
         s5Eyebrow: "05 / THE COMMUNITY",
         s5Title1: "THE WORK",
         s5Title2: "SPEAKS.",
@@ -1128,22 +1010,7 @@
         apkStep2: "Open the downloaded file and allow \"Install unknown apps\" for your browser if prompted.",
         apkStep3: "Sign in with your account — your workouts, PRs, InBody report, and theme sync automatically.",
         apkBtn: "DOWNLOAD DIRECT APK",
-        portalTitle: "MEMBER CLOUD PORTAL",
-        portalDesc: "Sign in with your Fit Hub credentials to fetch your live profile, body metrics, InBody status, and active workout split directly from FastAPI & MySQL.",
-        serverUrlLabel: "FASTAPI SERVER URL (LOCAL OR CLOUD)",
-        emailLabel: "Email Address",
-        passLabel: "Password",
-        signInBtn: "SIGN IN & LOAD MY DATA",
-        orText: "OR",
-        demoBtn: "Try Demo Account",
-        logoutBtn: "Sign Out",
-        dHeight: "Height",
-        dWeight: "Weight",
-        dSync: "Theme / Lang",
-        dInBody: "InBody",
-        dSplitLabel: "ACTIVE WORKOUT SPLIT",
-        dOpenApp: "CONTINUE ON ANDROID APP ↗",
-        sessPromptDesc: "Track live sets, view offline exercise GIFs, and log new PRs for this session inside the Fit Hub Android app or check your synced split in the Member Portal."
+        sessPromptDesc: "Track live sets, view offline exercise GIFs, and log new PRs for this session directly inside the Fit Hub Android app."
       },
       ar: {
         announcement: "اكتشف نسختك الأقوى — حمّل تطبيق FIT HUB وابدأ تمرينك النهاردة",
@@ -1151,7 +1018,6 @@
         navPrograms: "البرامج",
         navSchedule: "الجدول",
         navPlans: "الباقات",
-        navLogin: "دخول الأعضاء",
         navDownload: "تحميل APK",
         heroEyebrow: "نسختك الأقوى بتبدأ من هنا",
         heroLine1: "شغلك في الجيم",
@@ -1236,7 +1102,7 @@
         plan3F2: "صانع جدول مخصص مع ذكاء التوازن",
         plan3F3: "أولوية في المميزات والتحديثات الجديدة",
         plan3F4: "بوابة ويب وموبايل متكاملة للأعضاء",
-        plan3Btn: "افتح بوابة الأعضاء",
+        plan3Btn: "ابدأ الآن",
         s5Eyebrow: "05 / مجتمع الأبطال",
         s5Title1: "النتائج",
         s5Title2: "بتتكلم.",
@@ -1266,22 +1132,7 @@
         apkStep2: "افتح الملف ووافق على \"التثبيت من هذا المصدر\" لو ظهرلك تنبيه أندرويد.",
         apkStep3: "سجّل دخولك بحسابك — هتلاقي تمارينك وأرقام PR والـ InBody رجعوا أوتوماتيك.",
         apkBtn: "تحميل ملف APK مباشرة",
-        portalTitle: "بوابة الأعضاء السحابية",
-        portalDesc: "سجّل دخولك بحسابك في Fit Hub لسحب بروفايلك وقياسات جسمك وحالة الـ InBody وجدول تمرينك مباشرة من FastAPI وMySQL.",
-        serverUrlLabel: "رابط سيرفر FASTAPI (محلي أو سحابي)",
-        emailLabel: "البريد الإلكتروني",
-        passLabel: "كلمة المرور",
-        signInBtn: "دخول وسحب بياناتي",
-        orText: "أو",
-        demoBtn: "جرّب حساب تجريبي",
-        logoutBtn: "تسجيل خروج",
-        dHeight: "الطول",
-        dWeight: "الوزن",
-        dSync: "المظهر / اللغة",
-        dInBody: "الـ InBody",
-        dSplitLabel: "جدول التمرين النشط",
-        dOpenApp: "أكمل على تطبيق الأندرويد ↗",
-        sessPromptDesc: "سجّل مجموعاتك مباشرة، شاهد حركة التمارين GIF أوفلاين، واكسر أرقام PR جديدة من تطبيق Fit Hub أو راجع جدولك من بوابة الأعضاء."
+        sessPromptDesc: "سجّل مجموعاتك مباشرة، شاهد حركة التمارين GIF أوفلاين، واكسر أرقام PR جديدة مباشرة من تطبيق Fit Hub."
       }
     };
 
@@ -1501,7 +1352,7 @@
     }
 
     // =========================================================================
-    // 6. MODALS (APK, PORTAL, PROGRAM, SESSION)
+    // 6. MODALS (APK, PROGRAM, SESSION)
     // =========================================================================
     function openApkModal() {
       document.getElementById("apkNotice").classList.add("hidden");
@@ -1510,16 +1361,6 @@
     }
     function closeApkModal() {
       document.getElementById("apkModal").classList.add("hidden");
-      document.body.style.overflow = "";
-    }
-
-    function openPortalModal() {
-      document.getElementById("portalError").classList.add("hidden");
-      document.getElementById("portalModal").classList.remove("hidden");
-      document.body.style.overflow = "hidden";
-    }
-    function closePortalModal() {
-      document.getElementById("portalModal").classList.add("hidden");
       document.body.style.overflow = "";
     }
 
@@ -1574,138 +1415,9 @@
       }
       notice.classList.remove("hidden");
     }
-
-    // =========================================================================
-    // 7. MEMBER LOGIN & LIVE FASTAPI + MYSQL CLOUD SYNC PORTAL
-    // =========================================================================
-    function showPortalError(msg) {
-      const el = document.getElementById("portalError");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
-
-    function displayPortalDashboard({ user, state, workout, isDemo = false }) {
-      document.getElementById("portalLoginView").classList.add("hidden");
-      document.getElementById("portalDashView").classList.remove("hidden");
-
-      document.getElementById("dashSyncBadge").textContent = isDemo
-        ? (currentLang === "ar" ? "حساب معاينة تجريبي" : "DEMO PREVIEW ACCOUNT")
-        : (currentLang === "ar" ? "متزامن مباشرة مع MYSQL" : "LIVE MYSQL SYNCED");
-
-      document.getElementById("dashName").textContent = user.full_name || "Fit Hub Athlete";
-      document.getElementById("dashEmail").textContent = user.email || "";
-
-      const bp = (state && state.body_profile) || { height_cm: 178, weight_kg: 75, days_per_week: 4 };
-      const themeMode = (state && state.theme_mode) || "dark";
-      const appLang = (state && state.app_lang) || "ar";
-      const hasInBody = Boolean(state && state.inbody_state && state.inbody_state.inbody);
-
-      document.getElementById("dashHeight").textContent = `${bp.height_cm} cm`;
-      document.getElementById("dashWeight").textContent = `${bp.weight_kg} kg`;
-      document.getElementById("dashSyncPrefs").textContent = `${themeMode.toUpperCase()} • ${appLang.toUpperCase()}`;
-      document.getElementById("dashInBody").textContent = hasInBody
-        ? (currentLang === "ar" ? "محفوظ ✓" : "SAVED ✓")
-        : (currentLang === "ar" ? "غير مرفوع" : "PENDING");
-
-      const hasPlan = Boolean(workout && workout.has_plan && workout.plan);
-      const days = hasPlan ? (workout.plan.days || []) : [];
-      document.getElementById("dashSplitMeta").textContent = `${days.length || bp.days_per_week} ${currentLang === "ar" ? "أيام / أسبوع" : "Days / Week"}`;
-      document.getElementById("dashSplitTitle").textContent = hasPlan
-        ? (workout.plan.split_name_ar || "Active Fit Hub Split")
-        : (currentLang === "ar" ? "لا يوجد جدول تمرين بعد" : "No Saved Workout Split Yet");
-
-      const daysEl = document.getElementById("dashSplitDays");
-      if (days.length > 0) {
-        daysEl.innerHTML = days.slice(0, 5).map((d, i) => `
-          <div class="flex items-center justify-between px-3.5 py-2.5 rounded-md bg-surface border border-edge">
-            <span class="font-semibold text-white">${d.day_title_ar || ("Day " + (i + 1))}</span>
-            <span class="text-lime font-bold">${(d.exercises || []).length} ${currentLang === "ar" ? "تمارين" : "Exercises"}</span>
-          </div>
-        `).join("");
-      } else {
-        daysEl.innerHTML = `<p class="text-muted text-xs">${currentLang === "ar" ? "افتح تطبيق الموبايل لتوليد وحفظ أول جدول تمرين لك." : "Open the mobile app to generate and save your first workout plan."}</p>`;
-      }
-    }
-
-    async function handlePortalLogin(e) {
-      e.preventDefault();
-      document.getElementById("portalError").classList.add("hidden");
-
-      const urlInput = document.getElementById("serverUrlInput").value.trim();
-      if (urlInput) API_BASE_URL = urlInput.replace(/\/+$/, "");
-
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-      const btn = document.getElementById("loginSubmitBtn");
-      const prevHtml = btn.innerHTML;
-
-      btn.disabled = true;
-      btn.textContent = currentLang === "ar" ? "جاري الاتصال بـ FastAPI..." : "SYNCING WITH FASTAPI...";
-
-      try {
-        const res = await fetch(`${API_BASE_URL}/api/v1/auth/login`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ email, password })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.detail || `Server error (${res.status})`);
-        }
-
-        const user = data.user;
-        const [stateData, workoutData] = await Promise.all([
-          fetch(`${API_BASE_URL}/api/v1/user-state/${user.id}`).then((r) => (r.ok ? r.json() : null)).catch(() => null),
-          fetch(`${API_BASE_URL}/api/v1/workouts/latest/${user.id}`).then((r) => (r.ok ? r.json() : null)).catch(() => null)
-        ]);
-
-        displayPortalDashboard({ user, state: stateData, workout: workoutData, isDemo: false });
-      } catch (err) {
-        showPortalError(
-          currentLang === "ar"
-            ? `تعذر الاتصال بالسيرفر (${err.message}). تأكد إن FastAPI شغال أو اضغط "جرّب حساب تجريبي".`
-            : `Unable to reach FastAPI server (${err.message}). Make sure your backend is running or click "Try Demo Account".`
-        );
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = prevHtml;
-      }
-    }
-
-    function loadDemoAccount() {
-      displayPortalDashboard({
-        isDemo: true,
-        user: { id: 2, full_name: "Fit Hub Demo", email: "demo@fithub.app" },
-        state: {
-          app_lang: currentLang,
-          theme_mode: "dark",
-          body_profile: { gender: "male", height_cm: 180, weight_kg: 78, days_per_week: 4 },
-          inbody_state: { inbody: { weight_kg: 78, smm_kg: 37.5, pbf_percent: 14.8 } }
-        },
-        workout: {
-          has_plan: true,
-          plan: {
-            split_name_ar: currentLang === "ar" ? "جدول علوي / سفلي 4 أيام (تضخيم صافي)" : "4-Day Upper / Lower Strength Split",
-            days: [
-              { day_title_ar: currentLang === "ar" ? "اليوم 1: علوي قوة (صدر وظهر)" : "Day 1: Upper Strength (Chest & Back)", exercises: [1, 2, 3, 4, 5] },
-              { day_title_ar: currentLang === "ar" ? "اليوم 2: سفلي قوة (سكوات وأرجل)" : "Day 2: Lower Power (Squats & Quads)", exercises: [1, 2, 3, 4] },
-              { day_title_ar: currentLang === "ar" ? "اليوم 3: علوي ضخامة (كتف وذراع)" : "Day 3: Upper Hypertrophy (Shoulders & Arms)", exercises: [1, 2, 3, 4, 5] },
-              { day_title_ar: currentLang === "ar" ? "اليوم 4: سفلي وكور" : "Day 4: Lower & Core Stability", exercises: [1, 2, 3, 4] }
-            ]
-          }
-        }
-      });
-    }
-
-    function logoutPortal() {
-      document.getElementById("portalDashView").classList.add("hidden");
-      document.getElementById("portalLoginView").classList.remove("hidden");
-    }
-
     // Close modals when clicking outside or pressing Escape
     const modalMap = [
       ["apkModal", closeApkModal],
-      ["portalModal", closePortalModal],
       ["programModal", closeProgramModal],
       ["sessionModal", closeSessionModal]
     ];
@@ -1719,7 +1431,7 @@
     });
 
     // =========================================================================
-    // 8. SCROLL REVEAL & INITIALIZATION
+    // 7. SCROLL REVEAL & INITIALIZATION
     // =========================================================================
     const observer = new IntersectionObserver(
       (entries) => {
